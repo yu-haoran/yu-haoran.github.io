@@ -1,155 +1,630 @@
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-141256821-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haoran Yu's Homepage</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #102d4a;
+      --body: #293c4c;
+      --link: #165d93;
+      --line: #dbe4eb;
+      --red: #a1402f;
+      --serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
 
-  gtag('config', 'UA-141256821-1');
-</script>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--body);
+      font: 1.0625rem/1.64 var(--sans);
+      -webkit-text-size-adjust: 100%;
+    }
+    h1, h2, h3, p, ol, ul, figure, blockquote { margin: 0; }
+    p { text-wrap: pretty; }
+    h1, h2 { color: var(--ink); font-family: var(--serif); font-weight: 400; }
+    a { color: var(--link); text-decoration: none; text-underline-offset: .2em; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    .wrap { width: min(69rem, 88%); margin-inline: auto; }
 
+    .site-header { border-bottom: 1px solid var(--line); }
+    .masthead, .brand, nav { display: flex; align-items: center; }
+    .masthead { justify-content: space-between; min-height: 4.875rem; gap: 1.25rem; }
+    .brand {
+      white-space: nowrap;
+      gap: .7rem;
+      color: var(--ink);
+      font: 1.58rem/1 var(--serif);
+      letter-spacing: -.028em;
+    }
+    .brand:hover { text-decoration: none; }
+    .mark { width: 2.15rem; color: var(--link); }
+    nav {
+      gap: clamp(1.25rem, 2.1vw, 2.25rem);
+      align-self: stretch;
+      font-size: .96rem;
+    }
+    nav a {
+      position: relative;
+      display: flex;
+      gap: .28em;
+      align-items: baseline;
+      padding-block: 1.6rem;
+      color: var(--body);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav small { font-size: .8125rem; color: #586c7e; }
+    nav a:hover, nav [aria-current] { color: var(--link); text-decoration: none; }
+    nav [aria-current] { font-weight: 600; }
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      inset-inline: 0;
+      height: .16rem;
+      background: currentColor;
+      transform: scaleX(0);
+      transition: transform .15s;
+    }
+    nav [aria-current]::after, nav a:hover::after { transform: scaleX(1); }
+    .menu { display: none; }
 
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    .profile {
+      display: grid;
+      grid-template-columns: clamp(10.5rem,15.5vw,12rem) 1fr;
+      gap: clamp(1.75rem, 3.2vw, 3rem);
+      align-items: center;
+      padding-block: 3rem 2.875rem;
+    }
+    .portrait {
+      display: block;
+      width: 100%;
+      aspect-ratio: 779 / 1000;
+      background: #e8edf1 center / cover no-repeat;
+      border-radius: .25rem;
+      overflow: hidden;
+    }
+    .portrait img:not([hidden]) { display: block; width: 100%; height: 100%; }
+    .profile h1 {
+      font-size: clamp(2.65rem,4.1vw,3.18rem);
+      line-height: 1.07;
+      letter-spacing: -.032em;
+      white-space: nowrap;
+    }
+    .profile h1 [lang] {
+      margin-left: .23em;
+      font-size: .545em;
+      letter-spacing: .09em;
+      vertical-align: .12em;
+      color: #344e66;
+    }
+    .paren {
+      position: absolute;
+      overflow: hidden;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      white-space: nowrap;
+    }
+    .position {
+      color: var(--ink);
+      font-size: 1.27rem;
+      line-height: 1.42;
+      font-weight: 500;
+      margin-block: .82rem .36rem;
+    }
+    .position span { font-weight: 400; font-size: .85em; white-space: nowrap; }
+    .affiliation { line-height: 1.5; }
+    .cv {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      margin-top: 1.4rem;
+      padding: .52rem .95rem;
+      color: #fff;
+      background: var(--ink);
+      border-radius: .22rem;
+      font: 500 .9375rem/1.45 var(--sans);
+    }
+    .cv svg { width: 1rem; }
+    .cv:hover { background: var(--link); text-decoration: none; }
+    .strategy { display: block; width: min(100%, 19.5rem); justify-self: center; height: auto; }
 
+    .notice {
+      display: grid;
+      grid-template-columns: 2.15rem 1fr;
+      gap: 1.35rem;
+      padding: 1.22rem 1.75rem;
+      border-left: 3px solid #246289;
+      background: #f2f6fa;
+      font-size: 1rem;
+      line-height: 1.62;
+    }
+    .notice-symbol { width: 100%; color: #215478; margin-top: .12rem; }
+    .notice p:first-child { text-wrap: wrap; }
+    .notice .field { white-space: nowrap; }
+    .notice .details { display: inline-block; max-width: 100%; }
+    .notice a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; white-space: nowrap; }
+    .notice a:hover { color: var(--ink); }
+    .update { margin-top: .46rem; }
+    .update strong { color: var(--red); margin-right: .28rem; }
 
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/">
-<link rel="stylesheet" href="./HaoranYu_home/jemdoc.css" type="text/css">
-<title>Haoran Yu's Homepage</title>
-<style type="text/css" style="display: none !important;">object:not([type]),object[classid$=":D27CDB6E-AE6D-11cf-96B8-444553540000"],object[classid$=":d27cdb6e-ae6d-11cf-96b8-444553540000"],object[codebase*="swflash.cab"],object[data*=".swf"],embed[type="application/x-shockwave-flash"],embed[src*=".swf"],object[type="application/x-shockwave-flash"],object[src*=".swf"],object[codetype="application/x-shockwave-flash"],iframe[type="application/x-shockwave-flash"],object[classid$=":166B1BCA-3F9C-11CF-8075-444553540000"],object[codebase*="sw.cab"],object[data*=".dcr"],embed[type="application/x-director"],embed[src*=".dcr"],object[type="application/x-director"],object[src*=".dcr"],object[classid$=":15B782AF-55D8-11D1-B477-006097098764"],object[codebase*="awswaxf.cab"],object[data*=".aam"],embed[type="application/x-authorware-map"],embed[src*=".aam"],object[type="application/x-authorware-map"],object[src*=".aam"],object[classid*="32C73088-76AE-40F7-AC40-81F62CB2C1DA"],object[type="application/ag-plugin"],object[type="application/x-silverlight"],object[type="application/x-silverlight-2"],object[source*=".xaml"],object[sourceelement*="xaml"],embed[type="application/ag-plugin"],embed[source*=".xaml"]{display: none !important;}</style></head>
+    .overview {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      align-items: start;
+      gap: clamp(2.7rem, 6vw, 5.5rem);
+      padding-block: 2.4rem 2.6rem;
+    }
+    .overview h2 {
+      display: flex;
+      align-items: center;
+      gap: 1.12rem;
+      margin-bottom: 1.05rem;
+      font-size: 2rem;
+      line-height: 1.22;
+      letter-spacing: -.028em;
+    }
+    .overview h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .bio p + p { margin-top: .86rem; }
+    .bio a, .affiliation a { text-decoration: underline; text-decoration-color: #b5ccdb; text-decoration-thickness: 1px; }
+    .bio a:hover, .affiliation a:hover { text-decoration-color: currentColor; }
+    .research p, .research li { text-wrap: balance; }
+    .research p span { color: var(--ink); font-weight: 600; }
+    .research ul { margin-top: .81rem; padding: 0; list-style: none; }
+    .research li {
+      display: flex;
+      align-items: baseline;
+      gap: .9rem;
+      padding-block: .62rem;
+    }
+    .research li::before {
+      content: "";
+      width: 1rem;
+      height: 2px;
+      background: var(--link);
+      flex: none;
+      transform: translateY(-.32em);
+    }
+    footer { border-top: 1px solid var(--line); padding-block: 1.15rem 1.35rem; color: #5c6e7d; font-size: .84rem; }
+
+    @media screen and (min-width: 70rem) and (max-height: 60rem) {
+      .profile { padding-block: 2.65rem; }
+      .overview { padding-block: 2.2rem 2.4rem; }
+    }
+    @media screen and (min-width: 70rem) and (max-height: 52rem) {
+      .masthead { min-height: 4.25rem; }
+      nav a { padding-block: 1.32rem; }
+      .profile { padding-block: 1.9rem; }
+      .overview { padding-block: 1.9rem; }
+    }
+    @media (max-width: 70rem) {
+      .wrap { width: 91%; }
+      nav { gap: 1.25rem; }
+      .profile { grid-template-columns: 10.75rem 1fr; gap: 2rem; }
+      .overview { gap: 3rem; grid-template-columns: 1.25fr 1fr; }
+    }
+    @media (max-width: 67rem) {
+      nav { gap: 1.4rem; }
+      nav small { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+      .profile { padding-block: 2.5rem; }
+      .overview { font-size: 1rem; }
+    }
+    @media (max-width: 55rem) {
+      .profile { grid-template-columns: 10.5rem 1fr; }
+      .research { grid-row: 1; }
+      .masthead { min-height: 4.2rem; flex-wrap: wrap; gap: 0; }
+      .menu:not([hidden]) {
+        display: grid;
+        place-items: center;
+        border: none;
+        color: var(--ink);
+        background: none;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: .65rem;
+        margin-right: -.65rem;
+        cursor: pointer;
+      }
+      .menu svg { width: 100%; }
+      .menu[aria-expanded="false"] path + path, .menu[aria-expanded="true"] path:first-child { display: none; }
+      .menu:not([hidden])[aria-expanded="false"] + nav { display: none; }
+      .brand { min-height: 4.2rem; font-size: 1.44rem; }
+      .mark { width: 1.93rem; }
+      nav { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; padding-bottom: 1rem; }
+      nav a { padding-block: .65rem; border-top: 1px solid var(--line); }
+      nav a::after { display: none; }
+      nav small { position: static; width: auto; height: auto; clip-path: none; }
+      .overview { grid-template-columns: 1fr; gap: 2.1rem; }
+      .notice { padding-inline: 1.25rem; gap: 1rem; }
+    }
+    @media (max-width: 39rem) {
+      .wrap { width: 89%; }
+      .profile { grid-template-columns: 29% 1fr; gap: 1.25rem; padding-block: 2.15rem; }
+      .profile h1 { font-size: clamp(1.875rem, 8.2vw, 2.37rem); }
+      .profile h1 [lang] { display: block; margin: .42rem 0 0; font-size: 1.29rem; }
+      .position { font-size: 1.03rem; margin-block: .72rem .36rem; }
+      .position span { font-size: .9em; }
+      .affiliation { font-size: 1rem; }
+      .cv { margin-top: .95rem; font-size: .9rem; padding: .55rem .85rem; }
+      .notice { display: block; padding: 1rem 1.1rem; }
+      .notice p:first-child { text-wrap: pretty; }
+      .notice .field { white-space: normal; }
+      .notice .details { display: inline; }
+      .notice-symbol { display: none; }
+      .update { margin-top: .72rem; }
+      .overview { padding-block: 2.05rem 2.5rem; }
+      .overview h2 { font-size: 1.8rem; margin-bottom: .8rem; }
+      .research li { padding-block: .45rem; }
+    }
+    @media (max-width: 32rem) {
+      .profile { grid-template-columns: 6.5rem 1fr; align-items: center; gap: 1.25rem 1rem; }
+      .identity { display: contents; }
+      .portrait { grid-row: 1 / 3; }
+      .profile h1 { align-self: end; }
+      .position { align-self: start; margin: -.48rem 0 0; }
+      .position span { display: block; }
+      .affiliation { grid-row: 3; grid-column: 1 / -1; padding-right: 6.6rem; }
+      .cv { grid-column: 2; grid-row: 3; justify-self: end; margin-top: 0; }
+
+      nav { grid-template-columns: 1fr; }
+      footer { font-size: .8125rem; }
+    }
+    @media (max-width: 23.35rem) {
+      .profile { grid-template-columns: 5.35rem 1fr; }
+      .profile h1 { font-size: 1.8rem; }
+      .affiliation { padding-right: 0; }
+      .cv { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      nav a::after { transition: none; }
+    }
+    @media print {
+      .wrap { width: 100%; }
+      .site-header, .strategy { display: none; }
+      .profile { grid-template-columns: 8rem 1fr; padding-block: 0 1.5rem; }
+      .cv { color: var(--ink); padding: 0; background: none; }
+      .notice, .overview { break-inside: avoid; }
+    }
+
+    [hidden] { display: none !important; }
+    button, input, select { font: inherit; color: inherit; }
+    button { background: transparent; border: 0; padding: 0; cursor: pointer; }
+    button:disabled { cursor: default; }
+    button, summary, a { -webkit-tap-highlight-color: transparent; }
+    input { min-width: 0; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { border-radius: .13rem; }
+    ::selection { background: #dcebf4; color: #0c2942; }
+    html:has(dialog[open]) { overflow: hidden; }
+    main { min-height: calc(100vh - 10rem); }
+    main.home { min-height: 0; }
+    .page { padding-block: 2.9rem 4.4rem; }
+    .page-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+    .page h1 {
+      font-size: clamp(2.1rem, 4vw, 2.85rem);
+      letter-spacing: -.035em;
+      line-height: 1.17;
+    }
+    .intro { margin-top: .8rem; font-size: 1.0625rem; max-width: 51rem; }
+    .page h2.line-title {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      font-size: 1.85rem;
+      line-height: 1.3;
+      letter-spacing: -.02em;
+      margin-top: 2.1rem;
+    }
+    .line-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .filter { display: flex; align-items: stretch; gap: 1.65rem; }
+    .filter button {
+      position: relative;
+      line-height: 1.45;
+      padding: .68rem 0;
+      font-size: .97rem;
+      color: #43596b;
+      border-bottom: 2px solid transparent;
+    }
+    .filter button:hover, .filter button[aria-pressed="true"] {
+      color: var(--link);
+      border-bottom-color: var(--link);
+    }
+    .filter button[aria-pressed="true"] { font-weight: 600; }
+    .filter button::before {
+      content: attr(data-label);
+      height: 0;
+      font-weight: 600;
+      display: block;
+      visibility: hidden;
+    }
+    .detail { font-size: 1rem; }
+    .detail summary {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      width: fit-content;
+      gap: .46rem;
+      padding: .1rem 0;
+      font-size: .925rem;
+      color: var(--link);
+      list-style: none;
+    }
+    .detail summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+    .detail summary::-webkit-details-marker { display: none; }
+    .detail summary::before {
+      content: "";
+      width: .72rem;
+      height: .72rem;
+      background:
+        linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat,
+        linear-gradient(currentColor,currentColor) center / 1.5px 100% no-repeat;
+    }
+    .detail[open] summary::before { background-size: 100% 1.5px, 0 0; }
+    .detail .extract {
+      padding: .95rem 1.2rem 1rem 1.25rem;
+      margin-top: .85rem;
+      background: #f4f7fa;
+      color: var(--body);
+      border-left: .15rem solid #88a9bd;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+    .document { width: 1em; height: 1.1em; flex: none; }
+    .document-link { display: inline-flex; align-items: center; gap: .35rem; }
+    @media (max-width: 55rem) {
+      .page { padding-block: 2.15rem 3rem; }
+      .intro { font-size: 1rem; margin-top: .65rem; }
+      .page h2.line-title { font-size: 1.65rem; margin-top: 1.8rem; }
+    }
+    @media (max-width: 39rem) {
+      .page { padding-block: 1.75rem 2.5rem; }
+      .page-title { gap: .95rem; }
+      .detail .extract { padding: .75rem .9rem; }
+      .detail summary { padding-block: .38rem; }
+    }
+    @media print {
+      .filter, .search, .menu, dialog { display: none !important; }
+      main { min-height: 0; }
+      .page { padding-block: 0; }
+      h1, h2, h3 { break-after: avoid; }
+    }
+
+    @media screen {
+      main.home {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) min(31%, 22rem);
+        grid-template-areas: "profile game" "notice notice" "overview overview";
+        column-gap: clamp(1.75rem, 3.2vw, 3rem);
+      }
+      .profile { grid-area: profile; }
+      .strategy { grid-area: game; align-self: center; }
+      .notice { grid-area: notice; }
+      .overview { grid-area: overview; }
+    }
+    @media screen and (max-width: 70rem) {
+      main.home { grid-template-columns: minmax(0, 1fr) 28%; column-gap: 2rem; }
+    }
+    @media screen and (max-width: 55rem) {
+      main.home {
+        grid-template-areas: "profile profile" "notice notice" "research game" "bio bio";
+        padding-bottom: 2.5rem;
+      }
+      .overview { display: contents; }
+      .research { grid-area: research; margin-top: 2.25rem; }
+      .strategy { margin-top: 2.25rem; }
+      .bio { grid-area: bio; margin-top: 2.1rem; }
+    }
+    @media screen and (max-width: 42rem) {
+      main.home {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "profile" "notice" "research" "game" "bio";
+      }
+      .strategy { width: min(13.75rem, 70%); margin-top: 1.2rem; }
+    }
+  </style>
+</head>
 <body>
-<table summary="Table for page layout." id="tlayout">
-<tbody><tr valign="top">
-<td id="layout-menu">
-<div class="menu-category">Haoran Yu</div>
-<div class="menu-item"><a href="index.html" class="current">Home</a></div>
-<div class="menu-item"><a href="Publications.html">Publications</a></div>
-<div class="menu-item"><a href="Articles.html">Articles/Videos (Chinese)</a></div>
-<div class="menu-item"><a href="Teaching.html">Teaching (Chinese)</a></div>
-<div class="menu-item"><a href="Resources.html">Resources (Chinese)</a></div>
-<div class="menu-item"><a href="Group.html">Our Group</a></div>
-</td>
-<td id="layout-content">
-<p><br></p>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="brand" href="index.html">
+        <svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M18 5 8 17 2 29m6-12 6 12m4-24 10 12-6 12m6-12 6 12"/>
+          <g fill="white">
+            <circle cx="8" cy="17" r="3.2"/><circle cx="28" cy="17" r="3.2"/>
+          </g>
+          <g fill="currentColor" stroke="none">
+            <circle cx="18" cy="5" r="3.6"/>
+            <circle cx="2" cy="29" r="2"/><circle cx="14" cy="29" r="2"/>
+            <circle cx="22" cy="29" r="2"/><circle cx="34" cy="29" r="2"/>
+          </g>
+        </svg>
+        Haoran Yu
+      </a>
+      <button class="menu" type="button" aria-controls="navigation" aria-label="Menu" aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M2 5h20M2 12h20M2 19h20"/>
+          <path d="m4 4 16 16M4 20 20 4"/>
+        </svg>
+      </button>
+      <nav id="navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="Publications.html">Publications</a>
+        <a href="Articles.html">Videos <small>(Chinese)</small></a>
+        <a href="Teaching.html">Teaching <small>(Chinese)</small></a>
+        <a href="Resources.html">Resources <small>(Chinese)</small></a>
+        <a href="Group.html">Our Group</a>
+      </nav>
+    </div>
+  </header>
 
-<div id="toptitle">
-<h1><b>Haoran Yu (余皓然)</b></h1>
-</div>
+  <main class="wrap home">
+        <section class="profile" aria-labelledby="name">
+          <a class="portrait" href="./HaoranYu_home/photo.jpg" aria-label="Haoran Yu">
+            <img src="./HaoranYu_home/photo.jpg" width="779" height="1000" alt="">
+          </a>
+          <div class="identity">
+            <h1 id="name">Haoran Yu <span lang="zh-CN"><span class="paren">(</span>余皓然<span class="paren">)</span></span></h1>
+            <p class="position">Associate Professor <span lang="zh-CN">(博士生导师)</span></p>
+            <p class="affiliation">School of Computer Science,<br>
+              <a href="http://www.bit.edu.cn/" target="_blank" rel="noopener">Beijing Institute of Technology</a>
+            </p>
+            <a class="cv" href="./HaoranYu_home/HaoranYu_CV.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/>
+              </svg>
+              CV pdf
+            </a>
+          </div>
+        </section>
+    <svg class="strategy" viewBox="0 -15 360 301" fill="none" role="img" aria-label="Rock, paper, scissors">
+      <path d="M180 37L54 255.24H306Z" fill="#f4f8fb" stroke="#254e71" stroke-width="1.65" stroke-linejoin="round"/>
+      <path d="M68 230.99L292 230.99M166 61.25L278 255.24M194 61.25L82 255.24M82 206.74L278 206.74M152 85.5L250 255.24M208 85.5L110 255.24M96 182.49L264 182.49M138 109.75L222 255.24M222 109.75L138 255.24M110 158.24L250 158.24M124 133.99L194 255.24M236 133.99L166 255.24M124 133.99L236 133.99M110 158.24L166 255.24M250 158.24L194 255.24M138 109.75L222 109.75M96 182.49L138 255.24M264 182.49L222 255.24M152 85.5L208 85.5M82 206.74L110 255.24M278 206.74L250 255.24M166 61.25L194 61.25M68 230.99L82 255.24M292 230.99L278 255.24" stroke="#c1d5e3" stroke-width=".66"/>
+      <path d="M180 68.86Q173.93 69.31 168.69 74.85Q163.53 80.11 159.45 85.82Q155.37 91.41 152.05 96.46Q148.72 101.49 145.92 105.94Q143.11 110.38 140.66 114.36Q138.22 118.34 136.03 121.97Q133.84 125.6 131.82 128.99Q129.81 132.37 127.91 135.59Q126.02 138.81 124.19 141.95Q122.37 145.08 120.57 148.18Q118.78 151.29 116.98 154.43Q115.18 157.58 113.34 160.83Q111.5 164.09 109.57 167.52Q107.65 170.96 105.6 174.67Q103.55 178.38 101.33 182.49Q99.11 186.6 96.66 191.25Q94.21 195.9 91.52 201.3Q88.81 206.7 86.01 213.03Q83.1 219.42 81.13 226.51Q78.94 233.82 81.59 239.31Q85.02 244.34 92.44 246.11Q99.57 247.94 106.55 248.62Q113.44 249.36 119.47 249.71Q125.49 250.08 130.74 250.29Q136 250.5 140.66 250.62Q145.33 250.75 149.57 250.83Q153.81 250.91 157.75 250.97Q161.69 251.02 165.43 251.05Q169.17 251.08 172.79 251.1Q176.41 251.11 180 251.11Q183.59 251.11 187.21 251.1Q190.83 251.08 194.57 251.05Q198.31 251.02 202.25 250.97Q206.19 250.91 210.43 250.83Q214.67 250.75 219.34 250.62Q224 250.5 229.26 250.29Q234.51 250.08 240.53 249.71Q246.56 249.36 253.45 248.62Q260.43 247.94 267.56 246.11Q274.98 244.34 278.41 239.31Q281.06 233.82 278.87 226.51Q276.9 219.42 273.99 213.03Q271.19 206.7 268.48 201.3Q265.79 195.9 263.34 191.25Q260.89 186.6 258.67 182.49Q256.45 178.38 254.4 174.67Q252.35 170.96 250.43 167.52Q248.5 164.09 246.66 160.83Q244.82 157.58 243.02 154.43Q241.22 151.29 239.43 148.18Q237.63 145.08 235.81 141.95Q233.98 138.81 232.09 135.59Q230.19 132.37 228.18 128.99Q226.16 125.6 223.97 121.97Q221.78 118.34 219.34 114.36Q216.89 110.38 214.08 105.94Q211.28 101.49 207.95 96.46Q204.63 91.41 200.55 85.82Q196.47 80.11 191.31 74.85Q186.07 69.31 180 68.86Z" stroke="#2c6491" stroke-width="1.38"/>
+      <path d="M121.51 146.55 123.23 136.44 125.54 139.64 129.45 140.07ZM178.12 251.12 168.5 254.68 170.12 251.09 168.53 247.48ZM240.37 149.81 248.26 156.36 244.35 156.75 242.02 159.93Z" fill="#15466d"/>
+      <path d="M180 89.81Q171.69 90.39 164.92 96.98Q158.33 103.18 153.49 109.65Q148.64 115.98 144.85 121.61Q141.05 127.23 137.87 132.28Q134.67 137.33 131.83 142.07Q128.97 146.81 126.28 151.48Q123.58 156.14 120.91 160.98Q118.23 165.82 115.45 171.11Q112.67 176.39 109.7 182.49Q106.72 188.59 103.66 195.95Q100.47 203.38 98.41 212.19Q96.08 221.34 99.74 228.83Q104.39 235.74 113.48 238.31Q122.15 240.92 130.17 241.87Q138.08 242.91 144.85 243.37Q151.61 243.86 157.58 244.09Q163.55 244.33 169.08 244.42Q174.61 244.53 180 244.52Q185.39 244.53 190.92 244.42Q196.45 244.33 202.42 244.09Q208.39 243.86 215.15 243.37Q221.92 242.91 229.83 241.87Q237.85 240.92 246.52 238.31Q255.61 235.74 260.26 228.83Q263.92 221.34 261.59 212.19Q259.53 203.38 256.34 195.95Q253.28 188.59 250.3 182.49Q247.33 176.39 244.55 171.11Q241.77 165.82 239.09 160.98Q236.42 156.14 233.72 151.48Q231.03 146.81 228.17 142.07Q225.33 137.33 222.13 132.28Q218.95 127.23 215.15 121.61Q211.36 115.98 206.51 109.65Q201.67 103.18 195.08 96.98Q188.31 90.39 180 89.81Z" stroke="#33719b" stroke-width="1.38"/>
+      <path d="M180 111.2Q173.66 111.36 168.09 114.97Q162.62 118.53 158.36 123.04Q154.11 127.47 150.75 131.83Q147.38 136.16 144.57 140.27Q141.75 144.36 139.28 148.32Q136.8 152.28 134.52 156.23Q132.23 160.19 130.05 164.31Q127.86 168.43 125.72 172.92Q123.57 177.41 121.5 182.49Q119.41 187.58 117.7 193.48Q115.91 199.42 115.57 205.94Q115.23 212.56 118.26 218.14Q121.57 223.55 127.48 226.57Q133.29 229.53 139.34 230.95Q145.29 232.42 150.75 233.15Q156.19 233.91 161.15 234.29Q166.1 234.68 170.77 234.84Q175.43 235.01 180 235.01Q184.57 235.01 189.23 234.84Q193.9 234.68 198.85 234.29Q203.81 233.91 209.25 233.15Q214.71 232.42 220.66 230.95Q226.71 229.53 232.52 226.57Q238.43 223.55 241.74 218.14Q244.77 212.56 244.43 205.94Q244.09 199.42 242.3 193.48Q240.59 187.58 238.5 182.49Q236.43 177.41 234.28 172.92Q232.14 168.43 229.95 164.31Q227.77 160.19 225.48 156.23Q223.2 152.28 220.72 148.32Q218.25 144.36 215.43 140.27Q212.62 136.16 209.25 131.83Q205.89 127.47 201.64 123.04Q197.38 118.53 191.91 114.97Q186.34 111.36 180 111.2Z" stroke="#3d7ea2" stroke-width="1.38"/>
+      <path d="M127.82 168.51 129.14 158.34 131.57 161.45 135.5 161.72ZM193.99 234.68 184.52 238.62 185.99 234.96 184.26 231.42ZM218.2 144.29 226.34 150.52 222.44 151.07 220.24 154.34Z" fill="#15466d"/>
+      <path d="M180 130.41Q173.01 130.62 167.16 134.57Q161.45 138.43 157.28 143.13Q153.1 147.74 149.88 152.37Q146.64 156.97 143.93 161.67Q141.21 166.36 138.85 171.47Q136.45 176.57 134.55 182.49Q132.56 188.46 132.08 195.33Q131.58 202.37 134.89 208.54Q138.57 214.48 144.92 217.57Q151.11 220.59 157.28 221.85Q163.35 223.16 168.97 223.64Q174.58 224.15 180 224.14Q185.42 224.15 191.03 223.64Q196.65 223.16 202.72 221.85Q208.89 220.59 215.08 217.57Q221.43 214.48 225.11 208.54Q228.42 202.37 227.92 195.33Q227.44 188.46 225.45 182.49Q223.55 176.57 221.15 171.47Q218.79 166.36 216.07 161.67Q213.36 156.97 210.12 152.37Q206.9 147.74 202.72 143.13Q198.55 138.43 192.84 134.57Q186.99 130.62 180 130.41Z" stroke="#488aaa" stroke-width="1.38"/>
+      <path d="M180 148.52Q175.47 148.58 171.45 150.58Q167.48 152.59 164.39 155.46Q161.31 158.29 158.92 161.41Q156.52 164.52 154.62 167.84Q152.7 171.15 151.21 174.78Q149.69 178.41 148.78 182.49Q147.84 186.61 148.09 191.04Q148.37 195.53 150.58 199.48Q152.89 203.37 156.64 205.85Q160.36 208.28 164.39 209.53Q168.38 210.78 172.28 211.29Q176.17 211.81 180 211.8Q183.83 211.81 187.72 211.29Q191.62 210.78 195.61 209.53Q199.64 208.28 203.36 205.85Q207.11 203.37 209.42 199.48Q211.63 195.53 211.91 191.04Q212.16 186.61 211.22 182.49Q210.31 178.41 208.79 174.78Q207.3 171.15 205.38 167.84Q203.48 164.52 201.08 161.41Q198.69 158.29 195.61 155.46Q192.52 152.59 188.55 150.58Q184.53 148.58 180 148.52Z" stroke="#5095ac" stroke-width="1.38"/>
+      <path d="M152.12 172.17 153.8 162.05 156.12 165.24 160.03 165.65ZM185 211.8 175.4 215.4 177 211.8 175.4 208.2ZM202.88 163.51 210.8 170.02 206.88 170.44 204.57 173.62Z" fill="#15466d"/>
+      <path d="M180 165.76Q177.79 165.77 175.72 166.53Q173.67 167.29 171.96 168.57Q170.26 169.84 168.91 171.4Q167.56 172.96 166.55 174.73Q165.53 176.49 164.85 178.43Q164.17 180.38 163.92 182.49Q163.67 184.61 164.04 186.77Q164.41 188.93 165.51 190.86Q166.63 192.77 168.31 194.18Q170 195.57 171.96 196.42Q173.91 197.26 175.94 197.64Q177.96 198.03 180 198.03Q182.04 198.03 184.06 197.64Q186.09 197.26 188.04 196.42Q190 195.57 191.69 194.18Q193.37 192.77 194.49 190.86Q195.59 188.93 195.96 186.77Q196.33 184.61 196.08 182.49Q195.83 180.38 195.15 178.43Q194.47 176.49 193.45 174.73Q192.44 172.96 191.09 171.4Q189.74 169.84 188.04 168.57Q186.33 167.29 184.28 166.53Q182.21 165.77 180 165.76Z" stroke="#579eab" stroke-width="1.38"/>
+      <g fill="#1e486e"><circle cx="180" cy="37" r="3.5"/><circle cx="54" cy="255.24" r="3.5"/><circle cx="306" cy="255.24" r="3.5"/></g>
+      <g stroke="#1c4b70" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="#e6f1f8">
+        <g data-hand="rock" transform="translate(156 -16)">
+          <path d="M14 42v-3c0-2-2.6-4.3-4.6-7.2C7.6 29.2 6 26.6 6 23v-5a4 4 0 0 1 4.2-4V11a4 4 0 0 1 8-1 4 4 0 0 1 8 0v1a4 4 0 0 1 8 1v3a3.8 3.8 0 0 1 7.6.5V24c0 7.8-5.6 11.4-5.6 15v3Z"/>
+          <path fill="#f9fcff" d="M10.2 16.2V11a4 4 0 0 1 8-1v6.2m0 0V10a4 4 0 0 1 8 0v9a4 4 0 0 1-4.8 3.9M26.2 11a4 4 0 0 1 8 1v8.7a4 4 0 0 1-8 0V11Zm8 4a3.8 3.8 0 0 1 7.6.5v6a3.8 3.8 0 0 1-7.6 0Z"/>
+          <path d="M6 24v-4.2c0-2.7 1.6-4.6 4.4-4.6H20a3.4 3.4 0 0 1 .6 6.7l-5 .9c3.1 1 5.1 3.8 5.5 7.3"/>
+        </g>
+        <g data-hand="paper" transform="translate(1 231)">
+          <path d="M16.3 44v-3.2c0-2.1-3.7-4.8-6.1-8L3.5 24c-2.7-3.9 1.4-7.5 4.7-4.4l6.2 6.1-4.1-16.3C9.2 5 15.4 3.7 16.5 8l3.4 12.2-.4-15.1c0-4.2 6.4-4.2 6.5 0l.5 15 2.4-13.2c.8-4.1 7.1-3 6.3 1.4l-2.1 13.5 4.3-9.4c1.7-3.8 7.1-1.5 5.7 2.6l-4 12.6c-1.4 5.1-4.1 9.2-4.1 12.8V44Z"/>
+          <path d="M14.4 25.7c5 .4 8 3.3 8.5 7.2" fill="none"/>
+        </g>
+        <g data-hand="scissors" transform="translate(311 231)">
+          <path d="M14.5 44v-3.6c0-1.7-2.4-3.5-4-6.1-2.1-3.6-2.2-9 1-12.5l2.3-2.6L8.3 7c-1.8-4.7 4.6-7.2 6.7-2.7l8 16.3 6.6-16c1.9-4.7 8.4-2.3 6.8 2.3l-5 14.3c3.9-1 7.6 1 8.2 4.2.8 4.8-1.1 8.2-3.3 11.3-1.1 1.7-2 3-2 4.6V44Z"/>
+          <path fill="#f9fcff" d="m25.4 20.8 2-1.2a3.8 3.8 0 0 1 5.6 4.1l-.8 4.4c-1.1 5.1-8.1 3.6-7.3-1.1Zm7.5 3A3.7 3.7 0 0 1 40 26l-1.1 4.1c-1.4 4.7-8.1 2.7-7-1.7Z"/>
+          <path d="m10.3 23.7 3.5-4.5c1.7-1.8 3.6-1.8 5.7-.3l6.5 4.6c3.6 2.7.5 7.3-3.1 6l-5.1-2c2.1 2.3 2.5 5 1.9 7.1"/>
+        </g>
+      </g>
+    </svg>
 
+        <aside class="notice">
+          <svg class="notice-symbol" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1.5 13 18 5.5 34.5 13 18 20.5 1.5 13Zm6 3v9q10.5 8 21 0v-9M33 14v10"/>
+            <circle cx="33" cy="25" r="1" fill="currentColor"/>
+          </svg>
+          <div>
+            <p>I am looking for students with strong background to work together on the interdisciplinary area between <span class="field">Game Theory and AI.</span>
+              <span class="details">Please see <a lang="zh-CN" href="./HaoranYu_home/ToStudents.pdf" target="_blank" rel="noopener">招生说明</a> for more details.</span></p>
+            <p class="update"><strong>Update:</strong> <span lang="zh-CN">课题组预计有1个2027年秋季入学的博士生招收名额，欢迎联系。</span></p>
+          </div>
+        </aside>
+    <!--
+      PhD, MPhil, and undergraduate 
+      (Updated: September 29, 2024)
+      现正招收2023秋季入学的博士生和硕士生（含保研学生）
+      (课题组现还有1个2025秋季入学的硕士生名额，欢迎保研学生联系)
+      -->
 
-<table class="imgtable"><tbody><tr><td>
-<a href="./HaoranYu_home/photo.jpg"><img src="./HaoranYu_home/photo.jpg" alt="alt text" width="150px&quot;"></a>&nbsp;</td>
-<td align="left"> <b>Haoran Yu</b><br>
-<br>Associate Professor (博士生导师)<br>
-<br>School of Computer Science, <a href="http://www.bit.edu.cn/" target="blank">Beijing Institute of Technology</a><br>
+        <div class="overview">
+          <section class="bio" aria-labelledby="bio-title">
+            <h2 id="bio-title">Biography</h2>
+        <p>I was a Post-Doctoral Fellow in the <a href="https://www.mccormick.northwestern.edu/electrical-computer/" target="_blank" rel="noopener">ECE</a> department at <a href="http://www.northwestern.edu/" target="_blank" rel="noopener">Northwestern University</a>, working with <a href="http://www.ece.northwestern.edu/~rberry/" target="_blank" rel="noopener">Prof. Randall Berry</a> and <a href="http://users.eecs.northwestern.edu/~erminwei/" target="_blank" rel="noopener">Prof. Ermin Wei</a>.</p>
+        <p>I received the PhD degree from the <a href="http://www.ie.cuhk.edu.hk/" target="_blank" rel="noopener">IE</a> department at the Chinese University of Hong Kong (<a href="http://www.cuhk.edu.hk/english/" target="_blank" rel="noopener">CUHK</a>), advised by <a href="https://jianwei.cuhk.edu.cn/" target="_blank" rel="noopener">Prof. Jianwei Huang</a>.</p>
+        <p>I was also a Visiting Student in <a href="http://yins.yale.edu/" target="_blank" rel="noopener">YINS</a> (the Yale Institute for Network Science) at <a href="http://www.yale.edu/" target="_blank" rel="noopener">Yale University</a>, hosted by <a href="http://seas.yale.edu/faculty-research/faculty-directory/leandros-tassiulas" target="_blank" rel="noopener">Prof. Leandros Tassiulas</a>.</p>
+          </section>
+          <section class="research" aria-labelledby="research-title">
+            <h2 id="research-title">Research Interests</h2>
+            <p>Interdisciplinary Area Between <span>Game Theory and AI</span></p>
+            <ul>
+              <li>Human Strategic Behavior Prediction</li>
+              <li>Human Private Information Inference</li>
+              <li>Learning-Augmented Mechanism Design</li>
+            </ul>
+          </section>
+        </div>
+    <!--
+    <h2><b>Awards</b></h2>
+    <ul>
+    <li><p>Best-in-Session Presentation Award, IEEE INFOCOM, 2019.</p></li>
+    <li><p>Professional Development Travel Grant, Northwestern University, 2019.</p></li>
+    <li><p>Best Team Player Award, Network Communications and Economics Lab, CUHK, 2016-2017.</p></li>
+    <li><p>Best Paper Award Finalist (one of 5 finalists from 1600+ submissions), IEEE INFOCOM, 2016.</p></li>
+    <li><p>Best-in-Session Presentation Award, IEEE INFOCOM, 2016.</p></li>
+    <li><p>Student Travel Grant, IEEE Communications Society for attending IEEE INFOCOM, 2016.</p></li>
+    <li><p>Best Student Presentation Award, Network Communications and Economics Lab, CUHK, 2016.</p></li>
+    <li><p>Overseas Research Attachment Programme, Faculty of Engineering, CUHK, 2015-2016.</p></li>
+    <li><p>Global Scholarship Programme for Research Excellence, CUHK, 2015-2016.</p></li>
+    <li><p>Student Travel Grant, IEEE Communications Society for attending IEEE GLOBECOM, 2014.</p></li>
+    <li><p>Best Student Presentation Award, Network Communications and Economics Lab, CUHK, 2014.</p></li>
+    <li><p>Research Postgraduate Student Grants for Overseas Academic Activities, CUHK, 2014.</p></li>
+    <li><p>Outstanding Teaching Assistant Award, Information Engineering Department, CUHK, 2014.</p></li>
+    <li><p>Postgraduate Studentship, CUHK, 2012-2016.</p></li>
+    <li><p>Silver Graduate Student Award (selection ratio 1%), School of Information and Electronics, BIT, 2012.</p></li>
+    <li><p>National Scholarship (selection ratio 2%), China, 2008-2009, 2009-2010.</p></li>
+    </ul>
+    -->
+    <!--
+    <p><font color=red><b>(Last Update: 2019.11)</b></p>
+    -->
+  </main>
 
-<br>
-<a class="badge badge-info" href="./HaoranYu_home/HaoranYu_CV.pdf" target="blank">CV pdf</a>
-<br>
+  <footer class="wrap">Copyright (c) 2016 Haoran Yu. All rights reserved.</footer>
 
-</td></tr></tbody></table>
-<p><br></p>
+  <script>
+    (() => {
+      const menu = document.querySelector('.menu');
+      const navigation = document.getElementById('navigation');
+      const setMenu = open => menu.setAttribute('aria-expanded', String(open));
 
+      menu.hidden = false;
+      menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+      navigation.addEventListener('click', () => setMenu(false));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+    })();
+  </script>
 
+  <template id="original-resources">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-141256821-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
 
-
-<div class="infoblock">
-<div class="blockcontent">
-<p>I am looking for students with strong background to work together on the interdisciplinary area between Game Theory and AI. Please see <a class="badge badge-info" href="./HaoranYu_home/ToStudents.pdf" target="blank">招生说明</a> for more details.
-   </p>
-<p><font color="red"><b>Update:</b></font> 课题组预计有1个2027年秋季入学的博士生招收名额，欢迎联系。</p>
-</div>
-</div>
-
-<!--
-  PhD, MPhil, and undergraduate 
-  (Updated: September 29, 2024)
-  现正招收2023秋季入学的博士生和硕士生（含保研学生）
-  (课题组现还有1个2025秋季入学的硕士生名额，欢迎保研学生联系)
-  -->
-
-
-  
-<p>I was a Post-Doctoral Fellow in the <a href="https://www.mccormick.northwestern.edu/electrical-computer/" target="blank">ECE</a>
-department at <a href="http://www.northwestern.edu/" target="blank">Northwestern University</a>, working with <a href="http://www.ece.northwestern.edu/~rberry/" target="blank">Prof. Randall Berry</a> and <a href="http://users.eecs.northwestern.edu/~erminwei/" target="blank">Prof. Ermin Wei</a>. </p>
-
-<p>I received the PhD degree from the <a href="http://www.ie.cuhk.edu.hk/" target="blank">IE</a>
-department at the Chinese University of Hong Kong (<a href="http://www.cuhk.edu.hk/english/" target="blank">CUHK</a>), advised by <a href="https://jianwei.cuhk.edu.cn/" target="blank">Prof. Jianwei Huang</a>.</p>
-
-<p>I was also a Visiting Student in <a href="http://yins.yale.edu/" target="blank">YINS</a> (the Yale Institute for Network Science) at <a href="http://www.yale.edu/" target="blank">Yale University</a>, hosted by <a href="http://seas.yale.edu/faculty-research/faculty-directory/leandros-tassiulas" target="blank">Prof. Leandros Tassiulas</a>.</p>
-
-
-<h2><b>Research Interests</b></h2>
-<ul>
-<li><p>Interdisciplinary Area Between Game Theory and AI</p>
-  <ul>
-  <li><p>Human Strategic Behavior Prediction</p></li>
-  <li><p>Human Private Information Inference</p></li>
-  <li><p>Learning-Augmented Mechanism Design</p></li>
-  </ul>
-</li>
-</ul>
-
-<!--
-<h2><b>Awards</b></h2>
-<ul>
-<li><p>Best-in-Session Presentation Award, IEEE INFOCOM, 2019.</p></li>
-<li><p>Professional Development Travel Grant, Northwestern University, 2019.</p></li>
-<li><p>Best Team Player Award, Network Communications and Economics Lab, CUHK, 2016-2017.</p></li>
-<li><p>Best Paper Award Finalist (one of 5 finalists from 1600+ submissions), IEEE INFOCOM, 2016.</p></li>
-<li><p>Best-in-Session Presentation Award, IEEE INFOCOM, 2016.</p></li>
-<li><p>Student Travel Grant, IEEE Communications Society for attending IEEE INFOCOM, 2016.</p></li>
-<li><p>Best Student Presentation Award, Network Communications and Economics Lab, CUHK, 2016.</p></li>
-<li><p>Overseas Research Attachment Programme, Faculty of Engineering, CUHK, 2015-2016.</p></li>
-<li><p>Global Scholarship Programme for Research Excellence, CUHK, 2015-2016.</p></li>
-<li><p>Student Travel Grant, IEEE Communications Society for attending IEEE GLOBECOM, 2014.</p></li>
-<li><p>Best Student Presentation Award, Network Communications and Economics Lab, CUHK, 2014.</p></li>
-<li><p>Research Postgraduate Student Grants for Overseas Academic Activities, CUHK, 2014.</p></li>
-<li><p>Outstanding Teaching Assistant Award, Information Engineering Department, CUHK, 2014.</p></li>
-<li><p>Postgraduate Studentship, CUHK, 2012-2016.</p></li>
-<li><p>Silver Graduate Student Award (selection ratio 1%), School of Information and Electronics, BIT, 2012.</p></li>
-<li><p>National Scholarship (selection ratio 2%), China, 2008-2009, 2009-2010.</p></li>
-</ul>
--->
-
-
-<!--
-<p><font color=red><b>(Last Update: 2019.11)</b></p>
--->
-
-<div id="footer">
-<div id="footer-text">
-  <div id="footer-text2">Copyright (c) 2016 Haoran Yu. All rights reserved.</div>
-</div>
-</div>
-
-
-</td>
-</tr>
-</tbody></table>
-
-
-<script type="text/javascript" async="" src="./HaoranYu_home/ga.js"></script><script type="text/javascript" async="" src="./HaoranYu_home/ga1.js"></script><script type="text/javascript" async="" src="./HaoranYu_home/ga2.js"></script><script type="text/javascript">
-  var _gaq = _gaq || [];
-  _gaq.push(['_setAccount', 'UA-24986751-1']);
-  _gaq.push(['_trackPageview']);
-  (function() {
-    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-  })();
-</script>
-
-<script  type="text/javascript">
-function show(){
- if(document.getElementById("table_foot").style.display=="block"){
-  document.getElementById("table_foot").style.display="none";
- }else{
-  document.getElementById("table_foot").style.display="block";
- }
-}
-</script>
-
-<style type="text/css">embed[type*="application/x-shockwave-flash"],embed[src*=".swf"],object[type*="application/x-shockwave-flash"],object[codetype*="application/x-shockwave-flash"],object[src*=".swf"],object[codebase*="swflash.cab"],object[classid*="D27CDB6E-AE6D-11cf-96B8-444553540000"],object[classid*="d27cdb6e-ae6d-11cf-96b8-444553540000"],object[classid*="D27CDB6E-AE6D-11cf-96B8-444553540000"]{	 display: none !important;}</style> </body></html>
+      gtag('config', 'UA-141256821-1');
+    </script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./HaoranYu_home/jemdoc.css" type="text/css">
+    <script type="text/javascript" async="" src="./HaoranYu_home/ga.js"></script>
+    <script type="text/javascript" async="" src="./HaoranYu_home/ga1.js"></script>
+    <script type="text/javascript" async="" src="./HaoranYu_home/ga2.js"></script>
+    <script type="text/javascript">
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-24986751-1']);
+      _gaq.push(['_trackPageview']);
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+    </script>
+  </template>
+</body>
+</html>

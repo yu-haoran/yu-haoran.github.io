@@ -1,172 +1,407 @@
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-141256821-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teaching · Haoran Yu</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #102d4a;
+      --body: #293c4c;
+      --link: #165d93;
+      --line: #dbe4eb;
+      --red: #a1402f;
+      --serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
 
-  gtag('config', 'UA-141256821-1');
-</script>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--body);
+      font: 1.0625rem/1.64 var(--sans);
+      -webkit-text-size-adjust: 100%;
+    }
+    h1, h2, h3, p, ol, ul, figure, blockquote { margin: 0; }
+    p { text-wrap: pretty; }
+    h1, h2 { color: var(--ink); font-family: var(--serif); font-weight: 400; }
+    a { color: var(--link); text-decoration: none; text-underline-offset: .2em; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    .wrap { width: min(69rem, 88%); margin-inline: auto; }
+
+    .site-header { border-bottom: 1px solid var(--line); }
+    .masthead, .brand, nav { display: flex; align-items: center; }
+    .masthead { justify-content: space-between; min-height: 4.875rem; gap: 1.25rem; }
+    .brand {
+      white-space: nowrap;
+      gap: .7rem;
+      color: var(--ink);
+      font: 1.58rem/1 var(--serif);
+      letter-spacing: -.028em;
+    }
+    .brand:hover { text-decoration: none; }
+    .mark { width: 2.15rem; color: var(--link); }
+    nav {
+      gap: clamp(1.25rem, 2.1vw, 2.25rem);
+      align-self: stretch;
+      font-size: .96rem;
+    }
+    nav a {
+      position: relative;
+      display: flex;
+      gap: .28em;
+      align-items: baseline;
+      padding-block: 1.6rem;
+      color: var(--body);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav small { font-size: .8125rem; color: #586c7e; }
+    nav a:hover, nav [aria-current] { color: var(--link); text-decoration: none; }
+    nav [aria-current] { font-weight: 600; }
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      inset-inline: 0;
+      height: .16rem;
+      background: currentColor;
+      transform: scaleX(0);
+      transition: transform .15s;
+    }
+    nav [aria-current]::after, nav a:hover::after { transform: scaleX(1); }
+    .menu { display: none; }
+
+    footer { border-top: 1px solid var(--line); padding-block: 1.15rem 1.35rem; color: #5c6e7d; font-size: .84rem; }
 
 
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    @media screen and (min-width: 70rem) and (max-height: 52rem) {
+      .masthead { min-height: 4.25rem; }
+      nav a { padding-block: 1.32rem; }
+    }
+    @media (max-width: 70rem) {
+      .wrap { width: 91%; }
+      nav { gap: 1.25rem; }
+    }
+    @media (max-width: 67rem) {
+      nav { gap: 1.4rem; }
+      nav small { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    }
+    @media (max-width: 55rem) {
+      .masthead { min-height: 4.2rem; flex-wrap: wrap; gap: 0; }
+      .menu:not([hidden]) {
+        display: grid;
+        place-items: center;
+        border: none;
+        color: var(--ink);
+        background: none;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: .65rem;
+        margin-right: -.65rem;
+        cursor: pointer;
+      }
+      .menu svg { width: 100%; }
+      .menu[aria-expanded="false"] path + path, .menu[aria-expanded="true"] path:first-child { display: none; }
+      .menu:not([hidden])[aria-expanded="false"] + nav { display: none; }
+      .brand { min-height: 4.2rem; font-size: 1.44rem; }
+      .mark { width: 1.93rem; }
+      nav { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; padding-bottom: 1rem; }
+      nav a { padding-block: .65rem; border-top: 1px solid var(--line); }
+      nav a::after { display: none; }
+      nav small { position: static; width: auto; height: auto; clip-path: none; }
+    }
+    @media (max-width: 39rem) {
+      .wrap { width: 89%; }
+    }
+    @media (max-width: 32rem) {
 
+      nav { grid-template-columns: 1fr; }
+      footer { font-size: .8125rem; }
+    }
 
+    @media (prefers-reduced-motion: reduce) {
+      nav a::after { transition: none; }
+    }
+    @media print {
+      .wrap { width: 100%; }
+      .site-header, .strategy { display: none; }
+    }
 
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/">
-<link rel="stylesheet" href="./HaoranYu_home/jemdoc.css" type="text/css">
-<title>Haoran Yu's Homepage</title>
-<style type="text/css" style="display: none !important;">object:not([type]),object[classid$=":D27CDB6E-AE6D-11cf-96B8-444553540000"],object[classid$=":d27cdb6e-ae6d-11cf-96b8-444553540000"],object[codebase*="swflash.cab"],object[data*=".swf"],embed[type="application/x-shockwave-flash"],embed[src*=".swf"],object[type="application/x-shockwave-flash"],object[src*=".swf"],object[codetype="application/x-shockwave-flash"],iframe[type="application/x-shockwave-flash"],object[classid$=":166B1BCA-3F9C-11CF-8075-444553540000"],object[codebase*="sw.cab"],object[data*=".dcr"],embed[type="application/x-director"],embed[src*=".dcr"],object[type="application/x-director"],object[src*=".dcr"],object[classid$=":15B782AF-55D8-11D1-B477-006097098764"],object[codebase*="awswaxf.cab"],object[data*=".aam"],embed[type="application/x-authorware-map"],embed[src*=".aam"],object[type="application/x-authorware-map"],object[src*=".aam"],object[classid*="32C73088-76AE-40F7-AC40-81F62CB2C1DA"],object[type="application/ag-plugin"],object[type="application/x-silverlight"],object[type="application/x-silverlight-2"],object[source*=".xaml"],object[sourceelement*="xaml"],embed[type="application/ag-plugin"],embed[source*=".xaml"]{display: none !important;}</style></head>
+    [hidden] { display: none !important; }
+    button, input, select { font: inherit; color: inherit; }
+    button { background: transparent; border: 0; padding: 0; cursor: pointer; }
+    button:disabled { cursor: default; }
+    button, summary, a { -webkit-tap-highlight-color: transparent; }
+    input { min-width: 0; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { border-radius: .13rem; }
+    ::selection { background: #dcebf4; color: #0c2942; }
+    html:has(dialog[open]) { overflow: hidden; }
+    main { min-height: calc(100vh - 10rem); }
+    main.home { min-height: 0; }
+    .page { padding-block: 2.9rem 4.4rem; }
+    .page-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+    .page h1 {
+      font-size: clamp(2.1rem, 4vw, 2.85rem);
+      letter-spacing: -.035em;
+      line-height: 1.17;
+    }
+    .intro { margin-top: .8rem; font-size: 1.0625rem; max-width: 51rem; }
+    .page h2.line-title {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      font-size: 1.85rem;
+      line-height: 1.3;
+      letter-spacing: -.02em;
+      margin-top: 2.1rem;
+    }
+    .line-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .filter { display: flex; align-items: stretch; gap: 1.65rem; }
+    .filter button {
+      position: relative;
+      line-height: 1.45;
+      padding: .68rem 0;
+      font-size: .97rem;
+      color: #43596b;
+      border-bottom: 2px solid transparent;
+    }
+    .filter button:hover, .filter button[aria-pressed="true"] {
+      color: var(--link);
+      border-bottom-color: var(--link);
+    }
+    .filter button[aria-pressed="true"] { font-weight: 600; }
+    .filter button::before {
+      content: attr(data-label);
+      height: 0;
+      font-weight: 600;
+      display: block;
+      visibility: hidden;
+    }
+    .detail { font-size: 1rem; }
+    .detail summary {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      width: fit-content;
+      gap: .46rem;
+      padding: .1rem 0;
+      font-size: .925rem;
+      color: var(--link);
+      list-style: none;
+    }
+    .detail summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+    .detail summary::-webkit-details-marker { display: none; }
+    .detail summary::before {
+      content: "";
+      width: .72rem;
+      height: .72rem;
+      background:
+        linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat,
+        linear-gradient(currentColor,currentColor) center / 1.5px 100% no-repeat;
+    }
+    .detail[open] summary::before { background-size: 100% 1.5px, 0 0; }
+    .detail .extract {
+      padding: .95rem 1.2rem 1rem 1.25rem;
+      margin-top: .85rem;
+      background: #f4f7fa;
+      color: var(--body);
+      border-left: .15rem solid #88a9bd;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+    .document { width: 1em; height: 1.1em; flex: none; }
+    .document-link { display: inline-flex; align-items: center; gap: .35rem; }
+    @media (max-width: 55rem) {
+      .page { padding-block: 2.15rem 3rem; }
+      .intro { font-size: 1rem; margin-top: .65rem; }
+      .page h2.line-title { font-size: 1.65rem; margin-top: 1.8rem; }
+    }
+    @media (max-width: 39rem) {
+      .page { padding-block: 1.75rem 2.5rem; }
+      .page-title { gap: .95rem; }
+      .detail .extract { padding: .75rem .9rem; }
+      .detail summary { padding-block: .38rem; }
+    }
+    @media print {
+      .filter, .search, .menu, dialog { display: none !important; }
+      main { min-height: 0; }
+      .page { padding-block: 0; }
+      h1, h2, h3 { break-after: avoid; }
+    }
+
+    .syllabus {
+      display: grid;
+      grid-template-columns: 29% minmax(0, 1fr);
+      gap: 4.5%;
+      padding-block: 1.45rem 1.9rem;
+    }
+    .syllabus + .syllabus { border-top: 1px solid var(--line); padding-top: 2.3rem; }
+    .subject { align-self: start; padding-top: .45rem; position: sticky; top: 1.2rem; }
+    .subject h3 { font: 600 1.285rem/1.6 var(--serif); color: var(--ink); text-wrap: balance; }
+    .subject p { font-size: .9rem; line-height: 1.8; color: #526678; margin: .55rem 0 0 -.48rem; }
+    .lectures { list-style: none; padding: 0; }
+    .lectures li {
+      display: grid;
+      grid-template-columns: 3.45rem 1fr auto;
+      gap: .48rem;
+      align-items: baseline;
+      font-size: 1rem;
+      line-height: 1.6;
+      padding-block: .46rem;
+      break-inside: avoid;
+    }
+    .lectures li + li { border-top: 1px solid #e1e8ee; }
+    .lectures li:hover { color: var(--ink); background: #f7fafc; }
+    .lesson { color: #516b80; font-size: .94rem; font-variant-numeric: tabular-nums; }
+    .lectures .document-link { font-size: .925rem; padding: .26rem .2rem .26rem .5rem; }
+    .talks { padding-top: 1rem; }
+    .talks li { grid-template-columns: 1fr auto; }
+    .date { font-size: .935rem; color: #576e82; }
+    .teaching .syllabus + h2 { margin-top: .4rem; }
+    @media (max-width: 55rem) {
+      .syllabus { display: block; padding-block: 1.35rem 1.9rem; }
+      .syllabus + .syllabus { padding-top: 1.8rem; }
+      .subject { padding-top: 0; position: static; margin-bottom: .9rem; }
+      .subject h3 { font-size: 1.2rem; }
+      .subject p { margin-top: .15rem; }
+    }
+    @media (max-width: 35rem) {
+      .lectures li { grid-template-columns: 2.96rem minmax(0,1fr) auto; gap: .18rem; }
+      .lesson { font-size: .875rem; }
+      .lectures .document-link { padding: .48rem 0; }
+      .lectures .document { display: none; }
+      .talks li { grid-template-columns: 1fr auto; }
+      .teaching h2.line-title { font-size: 1.46rem; }
+    }
+  </style>
+</head>
 <body>
-<table summary="Table for page layout." id="tlayout">
-<tbody><tr valign="top">
-<td id="layout-menu">
-<div class="menu-category">Haoran Yu</div>
-<div class="menu-item"><a href="index.html" class="current">Home</a></div>
-<div class="menu-item"><a href="Publications.html">Publications</a></div>
-<div class="menu-item"><a href="Articles.html">Articles/Videos (Chinese)</a></div>
-<div class="menu-item"><a href="Teaching.html">Teaching (Chinese)</a></div>
-<div class="menu-item"><a href="Resources.html">Resources (Chinese)</a></div>
-<div class="menu-item"><a href="Group.html">Our Group</a></div>
-</td>
-<td id="layout-content">
-<p><br></p>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="brand" href="index.html">
+        <svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M18 5 8 17 2 29m6-12 6 12m4-24 10 12-6 12m6-12 6 12"/>
+          <g fill="white">
+            <circle cx="8" cy="17" r="3.2"/><circle cx="28" cy="17" r="3.2"/>
+          </g>
+          <g fill="currentColor" stroke="none">
+            <circle cx="18" cy="5" r="3.6"/>
+            <circle cx="2" cy="29" r="2"/><circle cx="14" cy="29" r="2"/>
+            <circle cx="22" cy="29" r="2"/><circle cx="34" cy="29" r="2"/>
+          </g>
+        </svg>
+        Haoran Yu
+      </a>
+      <button class="menu" type="button" aria-controls="navigation" aria-label="Menu" aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M2 5h20M2 12h20M2 19h20"/>
+          <path d="m4 4 16 16M4 20 20 4"/>
+        </svg>
+      </button>
+      <nav id="navigation">
+        <a href="index.html">Home</a>
+        <a href="Publications.html">Publications</a>
+        <a href="Articles.html">Videos <small>(Chinese)</small></a>
+        <a href="Teaching.html" aria-current="page">Teaching <small>(Chinese)</small></a>
+        <a href="Resources.html">Resources <small>(Chinese)</small></a>
+        <a href="Group.html">Our Group</a>
+      </nav>
+    </div>
+  </header>
 
-<h2><b>Teaching</b></h2>
+  <main class="wrap page teaching">
+    <div class="page-title">
+      <h1>Teaching</h1>
+    </div>
+    <h2 class="line-title">Courses</h2>
+    <section class="syllabus" lang="zh-CN">
+      <div class="subject">
+        <h3>数据科学与大数据技术的数学基础</h3>
+        <p>（2022a；2022b；2023；2024a；2024b）</p>
+      </div>
+      <ol class="lectures">
+        <li><span class="lesson">第1讲</span><span>（一致性哈希）</span><a class="document-link" href="./HaoranYu_home/DataMath2024L1.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第2讲</span><span>（布隆过滤器）</span><a class="document-link" href="./HaoranYu_home/DataMath2024L2.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第3讲</span><span>（计数最小草图）</span><a class="document-link" href="./HaoranYu_home/DataMath2024L3.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第4讲</span><span>（最小哈希）</span><a class="document-link" href="./HaoranYu_home/DataMath2024L4.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第5讲</span><span>（k维树；JL转换）</span><a class="document-link" href="./HaoranYu_home/DataMath2024L5.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第6讲</span><span>（局部敏感哈希）</span><a class="document-link" href="./HaoranYu_home/DataMath2024L6.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第7讲</span><span>（主成分分析：概念及问题定义）</span><a class="document-link" href="./HaoranYu_home/DataMath2024L7.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第8讲</span><span>（主成分分析：主成分性质、幂迭代法）</span><a class="document-link" href="./HaoranYu_home/DataMath2024L8.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第9讲</span><span>（奇异值分解：概念）</span><a class="document-link" href="./HaoranYu_home/DataMath2024L9.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第10讲</span><span>（奇异值分解：应用）</span><a class="document-link" href="./HaoranYu_home/DataMath2024L10.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第11讲</span><span>（谱图论）</span><a class="document-link" href="./HaoranYu_home/DataMath2024L11.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第12讲</span><span>（压缩感知：概念）</span><a class="document-link" href="./HaoranYu_home/DataMath2024L12.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第13讲</span><span>（压缩感知：稀疏恢复）</span><a class="document-link" href="./HaoranYu_home/DataMath2024L13.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+      </ol>
+    </section>
+    <section class="syllabus" lang="zh-CN">
+      <div class="subject">
+        <h3>最优化方法</h3>
+        <p>（2021；2022；2023；2024）</p>
+      </div>
+      <ol class="lectures">
+        <li><span class="lesson">第1讲</span><span>（算法复杂度；P与NP问题；凸函数；无约束凸优化）</span><a class="document-link" href="./HaoranYu_home/Optimization2024L1.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第2讲</span><span>（梯度下降法；牛顿法；线性规划；单纯形法）</span><a class="document-link" href="./HaoranYu_home/Optimization2024L2.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第3讲</span><span>（单纯形法；内点法）</span><a class="document-link" href="./HaoranYu_home/Optimization2024L3.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第4讲</span><span>（有约束凸优化；KKT条件；内点法；自然进化策略）</span><a class="document-link" href="./HaoranYu_home/Optimization2024L4.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第5讲</span><span>（登山搜索；束搜索）</span><a class="document-link" href="./HaoranYu_home/Optimization2024L5.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第6讲</span><span>（模拟退火；遗传算法）</span><a class="document-link" href="./HaoranYu_home/Optimization2024L6.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第7讲</span><span>（差分进化算法；蚁群算法；粒子群优化；贝叶斯优化；人工蜂群算法）</span><a class="document-link" href="./HaoranYu_home/Optimization2024L7.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+        <li><span class="lesson">第8讲</span><span>（多目标优化；NSGA-II算法）</span><a class="document-link" href="./HaoranYu_home/Optimization2024L8.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+      </ol>
+    </section>
+    <h2 class="line-title">Talks (Delivered to Undergraduates)</h2>
+    <ul class="lectures talks" lang="zh-CN">
+      <li><span>频谱资源分配与拍卖机制<span class="date">（2020.11）</span></span><a class="document-link" href="./HaoranYu_home/SpectrumAuction.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+      <li><span>决策智能<span class="date">（2020.12）</span></span><a class="document-link" href="./HaoranYu_home/DecisionAI.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+      <li><span>当博弈论遇上人工智能<span class="date">（2021.5）</span></span><a class="document-link" href="./HaoranYu_home/GameTheoryAI.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+      <li><span>反事实遗憾最小化算法<span class="date">（2024.5）</span></span><a class="document-link" href="./HaoranYu_home/AGT_CFR.pdf" target="_blank" rel="noopener"><svg class="document" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h8.6L17 7v13.5H3zM11 1.5v6h6M6 12h8m-8 3.5h8"/></svg>Slides</a></li>
+    </ul>
+  </main>
 
-<h3><b>Courses</b></h3>
+  <footer class="wrap">Copyright (c) 2016 Haoran Yu. All rights reserved.</footer>
 
-<ol>
-<li><p>
-	数据科学与大数据技术的数学基础（2022a；2022b；2023；2024a；2024b）
-<ul>
-<li><p>第1讲（一致性哈希）
-	<a class="badge badge-success" href="./HaoranYu_home/DataMath2024L1.pdf">Slides</a>
-</p></li>
-<li><p>第2讲（布隆过滤器）
-	<a class="badge badge-success" href="./HaoranYu_home/DataMath2024L2.pdf">Slides</a>
-</p></li>
-<li><p>第3讲（计数最小草图）
-	<a class="badge badge-success" href="./HaoranYu_home/DataMath2024L3.pdf">Slides</a>
-</p></li>
-<li><p>第4讲（最小哈希）
-	<a class="badge badge-success" href="./HaoranYu_home/DataMath2024L4.pdf">Slides</a>
-</p></li>
-<li><p>第5讲（k维树；JL转换）
-	<a class="badge badge-success" href="./HaoranYu_home/DataMath2024L5.pdf">Slides</a>
-</p></li>
-<li><p>第6讲（局部敏感哈希）
-	<a class="badge badge-success" href="./HaoranYu_home/DataMath2024L6.pdf">Slides</a>
-</p></li>
-<li><p>第7讲（主成分分析：概念及问题定义）
-	<a class="badge badge-success" href="./HaoranYu_home/DataMath2024L7.pdf">Slides</a>
-</p></li>
-<li><p>第8讲（主成分分析：主成分性质、幂迭代法）
-	<a class="badge badge-success" href="./HaoranYu_home/DataMath2024L8.pdf">Slides</a>
-</p></li>
-<li><p>第9讲（奇异值分解：概念）
-	<a class="badge badge-success" href="./HaoranYu_home/DataMath2024L9.pdf">Slides</a>
-</p></li>
-<li><p>第10讲（奇异值分解：应用）
-	<a class="badge badge-success" href="./HaoranYu_home/DataMath2024L10.pdf">Slides</a>
-</p></li>
-<li><p>第11讲（谱图论）
-	<a class="badge badge-success" href="./HaoranYu_home/DataMath2024L11.pdf">Slides</a>
-</p></li>
-<li><p>第12讲（压缩感知：概念）
-	<a class="badge badge-success" href="./HaoranYu_home/DataMath2024L12.pdf">Slides</a>
-</p></li>
-<li><p>第13讲（压缩感知：稀疏恢复）
-	<a class="badge badge-success" href="./HaoranYu_home/DataMath2024L13.pdf">Slides</a>
-</p></li>	
-</ul>
-</p></li>
-<li><p>
-	最优化方法（2021；2022；2023；2024）
-<ul>
-<li><p>第1讲（算法复杂度；P与NP问题；凸函数；无约束凸优化）
-	<a class="badge badge-success" href="./HaoranYu_home/Optimization2024L1.pdf">Slides</a>
-</p></li>
-<li><p>第2讲（梯度下降法；牛顿法；线性规划；单纯形法）
-	<a class="badge badge-success" href="./HaoranYu_home/Optimization2024L2.pdf">Slides</a>
-</p></li>
-<li><p>第3讲（单纯形法；内点法）
-	<a class="badge badge-success" href="./HaoranYu_home/Optimization2024L3.pdf">Slides</a>
-</p></li>
-<li><p>第4讲（有约束凸优化；KKT条件；内点法；自然进化策略）
-	<a class="badge badge-success" href="./HaoranYu_home/Optimization2024L4.pdf">Slides</a>
-</p></li>
-<li><p>第5讲（登山搜索；束搜索）
-	<a class="badge badge-success" href="./HaoranYu_home/Optimization2024L5.pdf">Slides</a>
-</p></li>
-<li><p>第6讲（模拟退火；遗传算法）
-	<a class="badge badge-success" href="./HaoranYu_home/Optimization2024L6.pdf">Slides</a>
-</p></li>
-<li><p>第7讲（差分进化算法；蚁群算法；粒子群优化；贝叶斯优化；人工蜂群算法）
-	<a class="badge badge-success" href="./HaoranYu_home/Optimization2024L7.pdf">Slides</a>
-</p></li>
-<li><p>第8讲（多目标优化；NSGA-II算法）
-	<a class="badge badge-success" href="./HaoranYu_home/Optimization2024L8.pdf">Slides</a>
-</p></li>
-</ul>
-</p></li>	
-</ol>
+  <script>
+    (() => {
+      const menu = document.querySelector('.menu');
+      const navigation = document.getElementById('navigation');
+      const setMenu = open => menu.setAttribute('aria-expanded', String(open));
 
-<h3><b>Talks (Delivered to Undergraduates)</b></h3>
+      menu.hidden = false;
+      menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+      navigation.addEventListener('click', () => setMenu(false));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+    })();
+  </script>
 
-<ol>
-<li><p>
-	频谱资源分配与拍卖机制（2020.11）
-	<a class="badge badge-success" href="./HaoranYu_home/SpectrumAuction.pdf">Slides</a>
-</p></li>
-<li><p>
-	决策智能（2020.12）
-	<a class="badge badge-success" href="./HaoranYu_home/DecisionAI.pdf">Slides</a>
-</p></li>
-<li><p>
-	当博弈论遇上人工智能（2021.5）
-	<a class="badge badge-success" href="./HaoranYu_home/GameTheoryAI.pdf">Slides</a>
-</p></li>
-<li><p>
-	反事实遗憾最小化算法（2024.5）
-	<a class="badge badge-success" href="./HaoranYu_home/AGT_CFR.pdf">Slides</a>
-</p></li>
-</ol>	
+  <template id="original-resources">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-141256821-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
 
-
-	
-<div id="footer">
-<div id="footer-text">Copyright (c) 2016 Haoran Yu. All rights reserved.</div>
-</div>
-
-</td>
-</tr>
-</tbody></table>
-
-
-<style type="text/css">embed[type*="application/x-shockwave-flash"],embed[src*=".swf"],object[type*="application/x-shockwave-flash"],object[codetype*="application/x-shockwave-flash"],object[src*=".swf"],object[codebase*="swflash.cab"],object[classid*="D27CDB6E-AE6D-11cf-96B8-444553540000"],object[classid*="d27cdb6e-ae6d-11cf-96b8-444553540000"],object[classid*="D27CDB6E-AE6D-11cf-96B8-444553540000"]{	 display: none !important;}</style> </body></html>
-
-<script language="javascript" type="text/javascript">
-function showHide(obj) {
-	var el = document.getElementById(obj);
-	if ( el.style.display != 'block' ) {
-		el.style.display = 'block';
-	}
-	else {
-		el.style.display = 'none';
-	}
-}
-</script>
-
-<script  type="text/javascript">
-function show(obj){
- if(document.getElementById(obj).style.display=="block"){
-  document.getElementById(obj).style.display="none";
- }else{
-  document.getElementById(obj).style.display="block";
- }
-}
-</script>
+      gtag('config', 'UA-141256821-1');
+    </script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./HaoranYu_home/jemdoc.css" type="text/css">
+  </template>
+</body>
+</html>

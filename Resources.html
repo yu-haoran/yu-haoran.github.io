@@ -1,206 +1,534 @@
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-141256821-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources · Haoran Yu</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #102d4a;
+      --body: #293c4c;
+      --link: #165d93;
+      --line: #dbe4eb;
+      --red: #a1402f;
+      --serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
 
-  gtag('config', 'UA-141256821-1');
-</script>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--body);
+      font: 1.0625rem/1.64 var(--sans);
+      -webkit-text-size-adjust: 100%;
+    }
+    h1, h2, h3, p, ol, ul, figure, blockquote { margin: 0; }
+    p { text-wrap: pretty; }
+    h1, h2 { color: var(--ink); font-family: var(--serif); font-weight: 400; }
+    a { color: var(--link); text-decoration: none; text-underline-offset: .2em; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    .wrap { width: min(69rem, 88%); margin-inline: auto; }
+
+    .site-header { border-bottom: 1px solid var(--line); }
+    .masthead, .brand, nav { display: flex; align-items: center; }
+    .masthead { justify-content: space-between; min-height: 4.875rem; gap: 1.25rem; }
+    .brand {
+      white-space: nowrap;
+      gap: .7rem;
+      color: var(--ink);
+      font: 1.58rem/1 var(--serif);
+      letter-spacing: -.028em;
+    }
+    .brand:hover { text-decoration: none; }
+    .mark { width: 2.15rem; color: var(--link); }
+    nav {
+      gap: clamp(1.25rem, 2.1vw, 2.25rem);
+      align-self: stretch;
+      font-size: .96rem;
+    }
+    nav a {
+      position: relative;
+      display: flex;
+      gap: .28em;
+      align-items: baseline;
+      padding-block: 1.6rem;
+      color: var(--body);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav small { font-size: .8125rem; color: #586c7e; }
+    nav a:hover, nav [aria-current] { color: var(--link); text-decoration: none; }
+    nav [aria-current] { font-weight: 600; }
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      inset-inline: 0;
+      height: .16rem;
+      background: currentColor;
+      transform: scaleX(0);
+      transition: transform .15s;
+    }
+    nav [aria-current]::after, nav a:hover::after { transform: scaleX(1); }
+    .menu { display: none; }
+
+    footer { border-top: 1px solid var(--line); padding-block: 1.15rem 1.35rem; color: #5c6e7d; font-size: .84rem; }
 
 
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    @media screen and (min-width: 70rem) and (max-height: 52rem) {
+      .masthead { min-height: 4.25rem; }
+      nav a { padding-block: 1.32rem; }
+    }
+    @media (max-width: 70rem) {
+      .wrap { width: 91%; }
+      nav { gap: 1.25rem; }
+    }
+    @media (max-width: 67rem) {
+      nav { gap: 1.4rem; }
+      nav small { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    }
+    @media (max-width: 55rem) {
+      .masthead { min-height: 4.2rem; flex-wrap: wrap; gap: 0; }
+      .menu:not([hidden]) {
+        display: grid;
+        place-items: center;
+        border: none;
+        color: var(--ink);
+        background: none;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: .65rem;
+        margin-right: -.65rem;
+        cursor: pointer;
+      }
+      .menu svg { width: 100%; }
+      .menu[aria-expanded="false"] path + path, .menu[aria-expanded="true"] path:first-child { display: none; }
+      .menu:not([hidden])[aria-expanded="false"] + nav { display: none; }
+      .brand { min-height: 4.2rem; font-size: 1.44rem; }
+      .mark { width: 1.93rem; }
+      nav { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; padding-bottom: 1rem; }
+      nav a { padding-block: .65rem; border-top: 1px solid var(--line); }
+      nav a::after { display: none; }
+      nav small { position: static; width: auto; height: auto; clip-path: none; }
+    }
+    @media (max-width: 39rem) {
+      .wrap { width: 89%; }
+    }
+    @media (max-width: 32rem) {
 
+      nav { grid-template-columns: 1fr; }
+      footer { font-size: .8125rem; }
+    }
 
+    @media (prefers-reduced-motion: reduce) {
+      nav a::after { transition: none; }
+    }
+    @media print {
+      .wrap { width: 100%; }
+      .site-header, .strategy { display: none; }
+    }
 
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/">
-<link rel="stylesheet" href="./HaoranYu_home/jemdoc.css" type="text/css">
-<title>Haoran Yu's Homepage</title>
-<style type="text/css" style="display: none !important;">object:not([type]),object[classid$=":D27CDB6E-AE6D-11cf-96B8-444553540000"],object[classid$=":d27cdb6e-ae6d-11cf-96b8-444553540000"],object[codebase*="swflash.cab"],object[data*=".swf"],embed[type="application/x-shockwave-flash"],embed[src*=".swf"],object[type="application/x-shockwave-flash"],object[src*=".swf"],object[codetype="application/x-shockwave-flash"],iframe[type="application/x-shockwave-flash"],object[classid$=":166B1BCA-3F9C-11CF-8075-444553540000"],object[codebase*="sw.cab"],object[data*=".dcr"],embed[type="application/x-director"],embed[src*=".dcr"],object[type="application/x-director"],object[src*=".dcr"],object[classid$=":15B782AF-55D8-11D1-B477-006097098764"],object[codebase*="awswaxf.cab"],object[data*=".aam"],embed[type="application/x-authorware-map"],embed[src*=".aam"],object[type="application/x-authorware-map"],object[src*=".aam"],object[classid*="32C73088-76AE-40F7-AC40-81F62CB2C1DA"],object[type="application/ag-plugin"],object[type="application/x-silverlight"],object[type="application/x-silverlight-2"],object[source*=".xaml"],object[sourceelement*="xaml"],embed[type="application/ag-plugin"],embed[source*=".xaml"]{display: none !important;}</style></head>
+    [hidden] { display: none !important; }
+    button, input, select { font: inherit; color: inherit; }
+    button { background: transparent; border: 0; padding: 0; cursor: pointer; }
+    button:disabled { cursor: default; }
+    button, summary, a { -webkit-tap-highlight-color: transparent; }
+    input { min-width: 0; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { border-radius: .13rem; }
+    ::selection { background: #dcebf4; color: #0c2942; }
+    html:has(dialog[open]) { overflow: hidden; }
+    main { min-height: calc(100vh - 10rem); }
+    main.home { min-height: 0; }
+    .page { padding-block: 2.9rem 4.4rem; }
+    .page-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+    .page h1 {
+      font-size: clamp(2.1rem, 4vw, 2.85rem);
+      letter-spacing: -.035em;
+      line-height: 1.17;
+    }
+    .intro { margin-top: .8rem; font-size: 1.0625rem; max-width: 51rem; }
+    .page h2.line-title {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      font-size: 1.85rem;
+      line-height: 1.3;
+      letter-spacing: -.02em;
+      margin-top: 2.1rem;
+    }
+    .line-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .filter { display: flex; align-items: stretch; gap: 1.65rem; }
+    .filter button {
+      position: relative;
+      line-height: 1.45;
+      padding: .68rem 0;
+      font-size: .97rem;
+      color: #43596b;
+      border-bottom: 2px solid transparent;
+    }
+    .filter button:hover, .filter button[aria-pressed="true"] {
+      color: var(--link);
+      border-bottom-color: var(--link);
+    }
+    .filter button[aria-pressed="true"] { font-weight: 600; }
+    .filter button::before {
+      content: attr(data-label);
+      height: 0;
+      font-weight: 600;
+      display: block;
+      visibility: hidden;
+    }
+    .detail { font-size: 1rem; }
+    .detail summary {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      width: fit-content;
+      gap: .46rem;
+      padding: .1rem 0;
+      font-size: .925rem;
+      color: var(--link);
+      list-style: none;
+    }
+    .detail summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+    .detail summary::-webkit-details-marker { display: none; }
+    .detail summary::before {
+      content: "";
+      width: .72rem;
+      height: .72rem;
+      background:
+        linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat,
+        linear-gradient(currentColor,currentColor) center / 1.5px 100% no-repeat;
+    }
+    .detail[open] summary::before { background-size: 100% 1.5px, 0 0; }
+    .detail .extract {
+      padding: .95rem 1.2rem 1rem 1.25rem;
+      margin-top: .85rem;
+      background: #f4f7fa;
+      color: var(--body);
+      border-left: .15rem solid #88a9bd;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+    .document { width: 1em; height: 1.1em; flex: none; }
+    .document-link { display: inline-flex; align-items: center; gap: .35rem; }
+    @media (max-width: 55rem) {
+      .page { padding-block: 2.15rem 3rem; }
+      .intro { font-size: 1rem; margin-top: .65rem; }
+      .page h2.line-title { font-size: 1.65rem; margin-top: 1.8rem; }
+    }
+    @media (max-width: 39rem) {
+      .page { padding-block: 1.75rem 2.5rem; }
+      .page-title { gap: .95rem; }
+      .detail .extract { padding: .75rem .9rem; }
+      .detail summary { padding-block: .38rem; }
+    }
+    @media print {
+      .filter, .search, .menu, dialog { display: none !important; }
+      main { min-height: 0; }
+      .page { padding-block: 0; }
+      h1, h2, h3 { break-after: avoid; }
+    }
+
+    .resources .intro { max-width: none; }
+    .reading {
+      display: grid;
+      grid-template-columns: 26% minmax(0,1fr);
+      align-items: start;
+      gap: 6%;
+      margin-top: 2.75rem;
+      padding-top: 1.65rem;
+      border-top: 1px solid #cbd9e4;
+    }
+    .reading + .reading { margin-top: 1.7rem; }
+    .reading h2 {
+      position: sticky;
+      top: 1.75rem;
+      font-size: 1.7rem;
+      letter-spacing: -.022em;
+      line-height: 1.27;
+      text-wrap: balance;
+    }
+    .reading h2 span { display: block; color: #526a7e; font: 400 1rem/1.55 var(--sans); margin-bottom: .28rem; letter-spacing: 0; }
+    .reading ul { list-style: none; padding: 0; }
+    .reading li { position: relative; }
+    .reading li + li { border-top: 1px solid var(--line); margin-top: 1.26rem; padding-top: 1.26rem; }
+    .reading h3 { font: 500 1.105rem/1.68 var(--sans); color: var(--ink); }
+    .reading h3[lang="en"] { font-weight: 600; }
+    .reading h3 a { font-weight: 500; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: #bdd1df; text-decoration-thickness: 1px; }
+    .reading h3 a:hover { text-decoration-color: currentColor; }
+    .reading .byline { margin-top: .3rem; padding-right: 8rem; font-size: .96rem; line-height: 1.7; color: #53687b; }
+    .reading summary { margin: -1.76rem 0 0 auto; }
+    .excerpt p + p { margin-top: .7rem; }
+    @media (max-width: 55rem) {
+      .reading { display: block; padding-top: 1.3rem; margin-top: 1.9rem; }
+      .reading h2 { font-size: 1.52rem; position: static; margin-bottom: 1.15rem; }
+      .reading h2 span { display: inline; color: inherit; font: inherit; }
+      .reading h3 { font-size: 1.0625rem; }
+    }
+    @media (max-width: 39rem) {
+      .reading .byline { padding-right: 0; }
+      .reading summary { margin: .1rem 0 0; }
+      .reading li + li { margin-top: .9rem; padding-top: 1rem; }
+      .reading + .reading { margin-top: 1.3rem; }
+    }
+  </style>
+</head>
 <body>
-<table summary="Table for page layout." id="tlayout">
-<tbody><tr valign="top">
-<td id="layout-menu">
-<div class="menu-category">Haoran Yu</div>
-<div class="menu-item"><a href="index.html" class="current">Home</a></div>
-<div class="menu-item"><a href="Publications.html">Publications</a></div>
-<div class="menu-item"><a href="Articles.html">Articles/Videos (Chinese)</a></div>
-<div class="menu-item"><a href="Teaching.html">Teaching (Chinese)</a></div>
-<div class="menu-item"><a href="Resources.html">Resources (Chinese)</a></div>
-<div class="menu-item"><a href="Group.html">Our Group</a></div>
-</td>
-<td id="layout-content">
-<p><br></p>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="brand" href="index.html">
+        <svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M18 5 8 17 2 29m6-12 6 12m4-24 10 12-6 12m6-12 6 12"/>
+          <g fill="white">
+            <circle cx="8" cy="17" r="3.2"/><circle cx="28" cy="17" r="3.2"/>
+          </g>
+          <g fill="currentColor" stroke="none">
+            <circle cx="18" cy="5" r="3.6"/>
+            <circle cx="2" cy="29" r="2"/><circle cx="14" cy="29" r="2"/>
+            <circle cx="22" cy="29" r="2"/><circle cx="34" cy="29" r="2"/>
+          </g>
+        </svg>
+        Haoran Yu
+      </a>
+      <button class="menu" type="button" aria-controls="navigation" aria-label="Menu" aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M2 5h20M2 12h20M2 19h20"/>
+          <path d="m4 4 16 16M4 20 20 4"/>
+        </svg>
+      </button>
+      <nav id="navigation">
+        <a href="index.html">Home</a>
+        <a href="Publications.html">Publications</a>
+        <a href="Articles.html">Videos <small>(Chinese)</small></a>
+        <a href="Teaching.html">Teaching <small>(Chinese)</small></a>
+        <a href="Resources.html" aria-current="page">Resources <small>(Chinese)</small></a>
+        <a href="Group.html">Our Group</a>
+      </nav>
+    </div>
+  </header>
 
-<h2><b>Resources</b></h2>
-<p>Here I want to share some excellent articles/interviews, which I really wish I saw in the early stage of my PhD study.</p>
+  <main class="wrap page resources">
+    <div class="page-title">
+      <h1>Resources</h1>
+    </div>
+    <p class="intro">Here I want to share some excellent articles/interviews, which I really wish I saw in the early stage of my PhD study.</p>
+    <section class="reading">
+      <h2>Doing a PhD</h2>
+      <ul>
+        <li>
+          <h3 lang="zh-CN"><a href="https://zhuanlan.zhihu.com/p/138117811" target="_blank" rel="noopener">科研的开始——关于本科生科研的一些想法和建议</a></h3>
+          <p class="byline">by Prof. Zizhuo Wang</p>
+          <details class="detail excerpt">
+            <summary>see excerpt</summary>
+            <div class="extract" id="UnderGradu">
+              <blockquote>
+                <p>&quot;觉得一篇文章没有意义或者没有兴趣完全是根据自己的感受的，觉得意义不大并不是你的问题（每个人都有自己主观判断的权力），也不是作者的问题......而是说明这个文章和你不适合。&quot;</p>
+                <p>&quot;做研究只是未来很多条路里的一条，甚至是比较小众的一条，比起做研究，去把学到的知识在实际中应用可能是适合更多的人的道路，因此即使在最初的时候想去做研究而最后发现不是很适合也没什么关系，更不用一定要去坚持&quot;</p>
+                <p>&quot;看到最后应该......会有一种对自己能够写出类似的文章的希望——这是非常重要的......如果你觉得这样的文章是非常漂亮的非常精彩的，那么就说明你未来从事科研就会有极强的动力；反之，如果你如果感觉文章是枯燥的无聊的，那很难想象你未来能够说服自己把一生的事业放到这个上面。&quot;</p>
+              </blockquote>
+            </div>
+          </details>
+        </li>
+        <li>
+          <h3 lang="en"><a href="http://karpathy.github.io/2016/09/07/phd" target="_blank" rel="noopener">A Survival Guide to a PhD</a></h3>
+          <p class="byline">by Dr. Andrej Karpathy</p>
+          <details class="detail excerpt">
+            <summary>see excerpt</summary>
+            <div class="extract" id="PhDKarpathy">
+              <blockquote>
+                <p>&quot;My entire thesis is based on work I did in the last 1.5 years of my PhD. i.e. it took me quite a long time to wiggle around in the metaproblem space and find a problem that I felt very excited to work on.&quot;</p>
+                <p>&quot;There’s a common misconception that the goal of your talk is to tell your audience about what you did in your paper. This is incorrect, and should only be a second or third degree design criterion. The goal of your talk is to 1) get the audience really excited about the problem you worked on (they must appreciate it or they will not care about your solution otherwise!) 2) teach the audience something (ideally while giving them a taste of your insight/solution; don’t be afraid to spend time on other’s related work), and 3) entertain (they will start checking their Facebook otherwise).&quot;</p>
+              </blockquote>
+            </div>
+          </details>
+        </li>
+        <li>
+          <h3 lang="zh-CN"><a href="https://read.douban.com/ebook/6056669" target="_blank" rel="noopener">“研”磨记——一名博士生的回忆录</a> (The Ph.D. Grind)</h3>
+          <p class="byline">by Prof. Philip J. Guo (中文版译者，王辰宇等)</p>
+          <details class="detail excerpt">
+            <summary>see excerpt</summary>
+            <div class="extract" id="PhDGuo">
+              <blockquote>
+                <p>&quot;读博士有意思吗?我的答案是，读博经历中有的方面还是很有意思的......但是要知道，博士六年，这些有意思的事总共占去了我几百小时，而这些时间，只占我总共工作时间的不到百分之五。相比较，我花了一万小时在电脑前独自科研......做这些事，需要集中注意力，自律，注意细节，忍受痛苦；还有，渴望成功。所以，读博有意思吗......它间或趣味多多，更重要的是，它会给人带来满足感。趣味稍纵即逝，容易取得，但是，满足感，却只有在攻克了重要的，有意义的研究挑战后，才能收获。于我，攻读博士学位，已经成为了生命中最有成就感的经历之一。&quot;</p>
+              </blockquote>
+            </div>
+          </details>
+        </li>
+        <li>
+          <h3 lang="zh-CN"><a href="http://yuandong-tian.com/five_year_summary_of_PhD.pdf" target="_blank" rel="noopener">博士五年总结系列，</a><br>博士五年之后五年的总结：<a href="https://zhuanlan.zhihu.com/p/45695338" target="_blank" rel="noopener">（前言）</a> <a href="https://zhuanlan.zhihu.com/p/45703402" target="_blank" rel="noopener">（其一）</a><a href="https://zhuanlan.zhihu.com/p/45898250" target="_blank" rel="noopener">（其二）</a><a href="https://zhuanlan.zhihu.com/p/46760428" target="_blank" rel="noopener">（其三）</a><a href="https://zhuanlan.zhihu.com/p/47840442" target="_blank" rel="noopener">（终篇）</a></h3>
+          <p class="byline">by Dr. Yuandong Tian</p>
+          <details class="detail excerpt">
+            <summary>see excerpt</summary>
+            <div class="extract" id="PhDTian">
+              <blockquote>
+                <p>&quot;读什么东西，就成为什么样的人......人是很容易被周围的东西影响的，在现在这个手机时代尤其如此，你关注谁，就会成为相似的人。刷一刷各类新闻和朋友圈，几十分钟就很容易过去了。而且这些东西大多可以定制，所以你的命运，可能完全取决于你，也可能完全交给你周围的人，不可不察。&quot;</p>
+                <p>&quot;道心当立。当在喧嚣的酒席过后，走出大门，俗事散尽之时，仰望星空之际，还能在自然的静谧中，记得自己是谁，为何而来，去往何方——即便向着众人不看好不推荐的方向，也能够走得坚定潇洒。失去这个则会迷茫，纵然有千般奇技，也不知要向何方施展，再被一些表面事情带着走，转眼就迷失掉几年光阴。&quot;</p>
+              </blockquote>
+            </div>
+          </details>
+        </li>
+        <li>
+          <h3 lang="zh-CN"><a href="https://zhuanlan.zhihu.com/p/74249758" target="_blank" rel="noopener">机器学习科研的十年</a></h3>
+          <p class="byline">by Prof. Tianqi Chen</p>
+          <details class="detail excerpt">
+            <summary>see excerpt</summary>
+            <div class="extract" id="PhDChen">
+              <blockquote>
+                <p>&quot;现在看来，当时的我犯了一个非常明显的错误 -- 常见的科学研究要么是问题驱动，比如“如何解决ImageNet分类问题”；要么是方法驱动，如 “RBM可以用来干什么”。当时的我同时锁死了要解决的问题和用来解决问题的方案，成功的可能性自然不高。&quot;</p>
+                <p>&quot;用李沐之前说过的一句话概括，保证每一篇论文的质量接近单调提升，已经是一件难以做到但是又值得最求的事情。&quot;</p>
+                <p>&quot;选择做什么眼光和做出好结果的能力一样重要，眼界决定了工作影响力的上界，能力决定了到底是否到达那个上界。交大时敖平老师曾经和我说过，一个人做一件简单的事情和困难的事情其实是要花费一样多的时间。因为即使再简单的问题也有很多琐碎的地方。&quot;</p>
+                <p>&quot;现在看来，很多困难和无助都是随机的涨落的一部分，付出足够多的时间和耐心，随机过程总会收敛到和付出相对的稳态。&quot;</p>
+              </blockquote>
+            </div>
+          </details>
+        </li>
+      </ul>
+    </section>
+    <section class="reading">
+      <h2>Interviews</h2>
+      <ul>
+        <li>
+          <h3 lang="zh-CN"><a href="https://mp.weixin.qq.com/s/UJ8IFhfGZI46anwQecEdxg" target="_blank" rel="noopener">方飞：AI 可以向善，博弈论+机器学习可以用于防止犯罪</a></h3>
+          <p class="byline">interview between AiTechTalk and Prof. Fei Fang</p>
+          <details class="detail excerpt">
+            <summary>see excerpt</summary>
+            <div class="extract" id="GameFang">
+              <blockquote>
+                <p>&quot;&#x27;首先，他是真的关心实际问题。他会非常积极地与不同政府组织和非政府组织的人进行交流，向他们介绍我们团队的研究，AI研究可能以怎样的方式帮助他们，或者询问他们在工作当中遇到哪些困难需要解决，看看有哪些方面可以合作。他的积极态度深深地影响了我。另一方面，他经常跟我们说，安全博弈的研究要从实际问题中出发。他非常鼓励我们从事有实际应用场景的研究。&#x27;&quot;</p>
+              </blockquote>
+            </div>
+          </details>
+        </li>
+        <li>
+          <h3 lang="zh-CN"><a href="https://mp.weixin.qq.com/s/Nqbn4kDnvZGyt7M6aJzumA" target="_blank" rel="noopener">陈丹琦：穿越多元文化，做独具特色的科研</a></h3>
+          <p class="byline">interview between IIIS and Prof. Danqi Chen</p>
+          <details class="detail excerpt">
+            <summary>see excerpt</summary>
+            <div class="extract" id="IIISChen">
+              <blockquote>
+                <p>&quot;我开始思考，什么东西对我来说是我相信的且真正有用的。我想要找到能真正让我激动的问题，而不是为了去发论文，为了去追求一些论文数什么的而去做研究。所以第三年的时候就开始去想 reading comprehension 这个问题......我想说的点是找问题是最关键的，而且是要你自己去找，不是别人告诉你哪个问题重要。&quot;</p>
+                <p>&quot;这个世界变化是很快的，你也无法预测这个领域接下来怎么发展，所以要尽可能多学，尽可能拓宽知识面。还有就是格局的问题，格局可能就是要接触更多的人，更多的事，你才能了解什么是最顶尖最前沿的，这个能力需要慢慢发展。我建议大家要尽可能去各个地方实习，接触不同的人，去了解他们的工作，去了解别人的思维模式和他们所在领域最关心的问题。只有通过广泛的交流才能找到自己的位置。&quot;</p>
+              </blockquote>
+            </div>
+          </details>
+        </li>
+      </ul>
+    </section>
+    <section class="reading">
+      <h2><span>Concrete Skills:</span> Time Management</h2>
+      <ul>
+        <li>
+          <h3 lang="zh-CN">我的时间管理之路：<br><a href="https://mp.weixin.qq.com/s/v_Uw6XbK3ksecPOH2bcDfw" target="_blank" rel="noopener">（1）定优先级，建立系统；</a><br><a href="https://mp.weixin.qq.com/s/h0RD0QQsWWnD1BZUNsFukw" target="_blank" rel="noopener">（2）把握节奏，融会贯通；</a><br><a href="https://mp.weixin.qq.com/s/fCaQ_J4pEg83JDb_vngiSA" target="_blank" rel="noopener">（3）排除干扰，专注工作；</a><br><a href="https://mp.weixin.qq.com/s/yanl9c4gVsOXFTQPwcIvqQ" target="_blank" rel="noopener">（4）工欲善其事，必先利其器，</a></h3>
+          <p class="byline">by my advisor Prof. Jianwei Huang</p>
+          <details class="detail excerpt">
+            <summary>see excerpt</summary>
+            <div class="extract" id="TimeHuang">
+              <blockquote>
+                <p>&quot;我们大脑的构造并不支持多任务并行。虽然我们可以同时写论文、回复邮件和朋友在线聊天，但是大脑只是在不同的任务之间快速的切换。由于注意力残存（attention residue）的关系，每次切换后前一个任务都会在后台占据我们的注意力一段时间。比如看15秒钟的电子邮件后马上切换，你的大脑对电子邮件的关注依然会保持一分钟。并行处理的任务越多，由于切换而浪费的时间越多。&quot;</p>
+              </blockquote>
+            </div>
+          </details>
+        </li>
+      </ul>
+    </section>
+    <section class="reading">
+      <h2><span>Concrete Skills:</span> Publishing Papers at Top Conferences</h2>
+      <ul>
+        <li>
+          <h3 lang="zh-CN"><a href="https://mp.weixin.qq.com/s/J0atxc05c3xFd_bXxejQpQ" target="_blank" rel="noopener">顶会论文的经验分享与心路历程</a></h3>
+          <p class="byline">by Prof. Zheli Liu</p>
+          <details class="detail excerpt">
+            <summary>see excerpt</summary>
+            <div class="extract" id="topConferences">
+              <blockquote>
+                <p>&quot;顶会论文，实际代表的是一种研究的态度，但是，毕竟数量是少的，难度的是大的，而很多考核、研究生毕业要求，让我们失去了做顶级研究的耐心和条件，那么，就让我们在适合自己的环境下做一个相对卓越的工作吧。&quot;</p>
+              </blockquote>
+            </div>
+          </details>
+        </li>
+      </ul>
+    </section>
+    <section class="reading">
+      <h2><span>Concrete Skills:</span> Presentations</h2>
+      <ul>
+        <li>
+          <h3 lang="en"><a href="https://www.bilibili.com/video/BV1PM4y1P7N3/?spm_id_from=333.999.0.0&amp;vd_source=7294e0c0bf0b164c9a3a3e9be0a3d070" target="_blank" rel="noopener">The Art of Presentations (Video)</a></h3>
+          <p class="byline">by Prof. Baochun Li</p>
+          <details class="detail excerpt">
+            <summary>see excerpt</summary>
+            <div class="extract" id="ArtPresentations">
+              <blockquote>
+                <p>&quot;Presenting is like filling water into a plastic bottle - don&#x27;t pour too much too quickly!&quot;</p>
+                <p>&quot;Slow down... the one-way communication channel from you to the audience is lossy.&quot;</p>
+                <p>&quot;For every single minute of presentation... you need at least 50 minutes to design the slides for that particular minute.&quot;</p>
+                <p>&quot;You are the boss, not your slides... the best speakers attract all the attention from the audience.&quot;</p>
+              </blockquote>
+            </div>
+          </details>
+        </li>
+      </ul>
+    </section>
+    <section class="reading">
+      <h2>Other Articles</h2>
+      <ul>
+        <li>
+          <h3 lang="zh-CN"><a href="https://mp.weixin.qq.com/s/Zs17Z04g6niWAOmFGUm3AA" target="_blank" rel="noopener">我们发表论文是为了什么？</a></h3>
+          <p class="byline">by Prof. Jiaxing Huang</p>
+          <details class="detail excerpt">
+            <summary>see excerpt</summary>
+            <div class="extract" id="WhyPublishPapers">
+              <blockquote>
+                <p>&quot;方法学越简单、越普适，能吸引很多人跳进来跟着你做，这绝对是一个好事；如果你没有教会读者什么，也没有让人从你的工作中受益，即使发了Science、Nature这样的明星期刊，那是不是也多为自娱自乐？&quot;</p>
+              </blockquote>
+            </div>
+          </details>
+        </li>
+      </ul>
+    </section>
+  </main>
 
-<h3><b>Doing a PhD</b></h3>
-<ol>
+  <footer class="wrap">Copyright (c) 2016 Haoran Yu. All rights reserved.</footer>
 
-<li><p>
-<a href="https://zhuanlan.zhihu.com/p/138117811" target="blank">科研的开始——关于本科生科研的一些想法和建议</a>	
-	, by Prof. Zizhuo Wang,
-	<a onclick="show('UnderGradu')"><font color="red"><b>see excerpt</b></font></a>
-<div id="UnderGradu" style="display:none; color:#4FA1EA; font-style:italic"> 
-"觉得一篇文章没有意义或者没有兴趣完全是根据自己的感受的，觉得意义不大并不是你的问题（每个人都有自己主观判断的权力），也不是作者的问题......而是说明这个文章和你不适合。"<br/>
-"做研究只是未来很多条路里的一条，甚至是比较小众的一条，比起做研究，去把学到的知识在实际中应用可能是适合更多的人的道路，因此即使在最初的时候想去做研究而最后发现不是很适合也没什么关系，更不用一定要去坚持"<br/>
-"看到最后应该......会有一种对自己能够写出类似的文章的希望——这是非常重要的......如果你觉得这样的文章是非常漂亮的非常精彩的，那么就说明你未来从事科研就会有极强的动力；反之，如果你如果感觉文章是枯燥的无聊的，那很难想象你未来能够说服自己把一生的事业放到这个上面。"<br/>
-</div>
-</p></li>
-	
-<li><p>
-<a href="http://karpathy.github.io/2016/09/07/phd" target="blank">A Survival Guide to a PhD</a>	
-	, by Dr. Andrej Karpathy,
-	<a onclick="show('PhDKarpathy')"><font color="red"><b>see excerpt</b></font></a>
-<div id="PhDKarpathy" style="display:none; color:#4FA1EA; font-style:italic"> 
-"My entire thesis is based on work I did in the last 1.5 years of my PhD. i.e. it took me quite a long time to wiggle around in the metaproblem space and find a problem that I felt very excited to work on."<br />
-"There’s a common misconception that the goal of your talk is to tell your audience about what you did in your paper. This is incorrect, and should only be a second or third degree design criterion. The goal of your talk is to 1) get the audience really excited about the problem you worked on (they must appreciate it or they will not care about your solution otherwise!) 2) teach the audience something (ideally while giving them a taste of your insight/solution; don’t be afraid to spend time on other’s related work), and 3) entertain (they will start checking their Facebook otherwise)."
-</div>
-</p></li>
-	
-<li><p>
-<a href="https://read.douban.com/ebook/6056669" target="blank">“研”磨记——一名博士生的回忆录</a> (The Ph.D. Grind)	
-	, by Prof. Philip J. Guo (中文版译者，王辰宇等),
-	<a onclick="show('PhDGuo')"><font color="red"><b>see excerpt</b></font></a>
-<div id="PhDGuo" style="display:none; color:#4FA1EA; font-style:italic"> 
-"读博士有意思吗?我的答案是，读博经历中有的方面还是很有意思的......但是要知道，博士六年，这些有意思的事总共占去了我几百小时，而这些时间，只占我总共工作时间的不到百分之五。相比较，我花了一万小时在电脑前独自科研......做这些事，需要集中注意力，自律，注意细节，忍受痛苦；还有，渴望成功。所以，读博有意思吗......它间或趣味多多，更重要的是，它会给人带来满足感。趣味稍纵即逝，容易取得，但是，满足感，却只有在攻克了重要的，有意义的研究挑战后，才能收获。于我，攻读博士学位，已经成为了生命中最有成就感的经历之一。"
-</div>
-</p></li>
-	
-<li><p>
-<a href="http://yuandong-tian.com/five_year_summary_of_PhD.pdf" target="blank">博士五年总结系列，</a>
-博士五年之后五年的总结：<a href="https://zhuanlan.zhihu.com/p/45695338" target="blank">（前言）</a> <a href="https://zhuanlan.zhihu.com/p/45703402" target="blank">（其一）</a><a href="https://zhuanlan.zhihu.com/p/45898250" target="blank">（其二）</a><a href="https://zhuanlan.zhihu.com/p/46760428" target="blank">（其三）</a><a href="https://zhuanlan.zhihu.com/p/47840442" target="blank">（终篇）</a>
-	, by Dr. Yuandong Tian,
-	<a onclick="show('PhDTian')"><font color="red"><b>see excerpt</b></font></a>
-<div id="PhDTian" style="display:none; color:#4FA1EA; font-style:italic"> 
-"读什么东西，就成为什么样的人......人是很容易被周围的东西影响的，在现在这个手机时代尤其如此，你关注谁，就会成为相似的人。刷一刷各类新闻和朋友圈，几十分钟就很容易过去了。而且这些东西大多可以定制，所以你的命运，可能完全取决于你，也可能完全交给你周围的人，不可不察。"<br/>
-"道心当立。当在喧嚣的酒席过后，走出大门，俗事散尽之时，仰望星空之际，还能在自然的静谧中，记得自己是谁，为何而来，去往何方——即便向着众人不看好不推荐的方向，也能够走得坚定潇洒。失去这个则会迷茫，纵然有千般奇技，也不知要向何方施展，再被一些表面事情带着走，转眼就迷失掉几年光阴。"
-</div>
-</p></li>	
+  <script>
+    (() => {
+      const menu = document.querySelector('.menu');
+      const navigation = document.getElementById('navigation');
+      const setMenu = open => menu.setAttribute('aria-expanded', String(open));
 
-<li><p>
-<a href="https://zhuanlan.zhihu.com/p/74249758" target="blank">机器学习科研的十年</a>
-	, by Prof. Tianqi Chen,
-	<a onclick="show('PhDChen')"><font color="red"><b>see excerpt</b></font></a>
-<div id="PhDChen" style="display:none; color:#4FA1EA; font-style:italic"> 
-"现在看来，当时的我犯了一个非常明显的错误 -- 常见的科学研究要么是问题驱动，比如“如何解决ImageNet分类问题”；要么是方法驱动，如 “RBM可以用来干什么”。当时的我同时锁死了要解决的问题和用来解决问题的方案，成功的可能性自然不高。"<br/>
-"用李沐之前说过的一句话概括，保证每一篇论文的质量接近单调提升，已经是一件难以做到但是又值得最求的事情。"<br/>
-"选择做什么眼光和做出好结果的能力一样重要，眼界决定了工作影响力的上界，能力决定了到底是否到达那个上界。交大时敖平老师曾经和我说过，一个人做一件简单的事情和困难的事情其实是要花费一样多的时间。因为即使再简单的问题也有很多琐碎的地方。"<br/>
-"现在看来，很多困难和无助都是随机的涨落的一部分，付出足够多的时间和耐心，随机过程总会收敛到和付出相对的稳态。"
-</div>
-</p></li>
-	
-</ol>
+      menu.hidden = false;
+      menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+      navigation.addEventListener('click', () => setMenu(false));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+    })();
+  </script>
 
-<h3><b>Interviews</b></h3>
-<ol>
-<li><p>
-<a href="https://mp.weixin.qq.com/s/UJ8IFhfGZI46anwQecEdxg" target="blank">方飞：AI 可以向善，博弈论+机器学习可以用于防止犯罪</a>
-, interview between AiTechTalk and Prof. Fei Fang,
-	<a onclick="show('GameFang')"><font color="red"><b>see excerpt</b></font></a>
-<div id="GameFang" style="display:none; color:#4FA1EA; font-style:italic"> 
-"'首先，他是真的关心实际问题。他会非常积极地与不同政府组织和非政府组织的人进行交流，向他们介绍我们团队的研究，AI研究可能以怎样的方式帮助他们，或者询问他们在工作当中遇到哪些困难需要解决，看看有哪些方面可以合作。他的积极态度深深地影响了我。另一方面，他经常跟我们说，安全博弈的研究要从实际问题中出发。他非常鼓励我们从事有实际应用场景的研究。'"
-</div>
-</p></li>
+  <template id="original-resources">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-141256821-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
 
-<li><p>
-<a href="https://mp.weixin.qq.com/s/Nqbn4kDnvZGyt7M6aJzumA" target="blank">陈丹琦：穿越多元文化，做独具特色的科研</a>
-, interview between IIIS and Prof. Danqi Chen,
-	<a onclick="show('IIISChen')"><font color="red"><b>see excerpt</b></font></a>
-<div id="IIISChen" style="display:none; color:#4FA1EA; font-style:italic"> 
-"我开始思考，什么东西对我来说是我相信的且真正有用的。我想要找到能真正让我激动的问题，而不是为了去发论文，为了去追求一些论文数什么的而去做研究。所以第三年的时候就开始去想 reading comprehension 这个问题......我想说的点是找问题是最关键的，而且是要你自己去找，不是别人告诉你哪个问题重要。"<br/>
-"这个世界变化是很快的，你也无法预测这个领域接下来怎么发展，所以要尽可能多学，尽可能拓宽知识面。还有就是格局的问题，格局可能就是要接触更多的人，更多的事，你才能了解什么是最顶尖最前沿的，这个能力需要慢慢发展。我建议大家要尽可能去各个地方实习，接触不同的人，去了解他们的工作，去了解别人的思维模式和他们所在领域最关心的问题。只有通过广泛的交流才能找到自己的位置。"
-</div>
-</p></li>
-</ol>
-	
-<h3><b>Concrete Skills: Time Management</b></h3>
-<ol>
-<li><p>
-我的时间管理之路：<a href="https://mp.weixin.qq.com/s/v_Uw6XbK3ksecPOH2bcDfw" target="blank">（1）定优先级，建立系统；</a>
-	<a href="https://mp.weixin.qq.com/s/h0RD0QQsWWnD1BZUNsFukw" target="blank">（2）把握节奏，融会贯通；</a>
-	<a href="https://mp.weixin.qq.com/s/fCaQ_J4pEg83JDb_vngiSA" target="blank">（3）排除干扰，专注工作；</a>
-	<a href="https://mp.weixin.qq.com/s/yanl9c4gVsOXFTQPwcIvqQ" target="blank">（4）工欲善其事，必先利其器，</a>
-	by my advisor Prof. Jianwei Huang,
-	<a onclick="show('TimeHuang')"><font color="red"><b>see excerpt</b></font></a>
-<div id="TimeHuang" style="display:none; color:#4FA1EA; font-style:italic"> 
-"我们大脑的构造并不支持多任务并行。虽然我们可以同时写论文、回复邮件和朋友在线聊天，但是大脑只是在不同的任务之间快速的切换。由于注意力残存（attention residue）的关系，每次切换后前一个任务都会在后台占据我们的注意力一段时间。比如看15秒钟的电子邮件后马上切换，你的大脑对电子邮件的关注依然会保持一分钟。并行处理的任务越多，由于切换而浪费的时间越多。"
-</div>
-</p></li>	
-</ol>	
-
-<h3><b>Concrete Skills: Publishing Papers at Top Conferences</b></h3>
-<ol>
-<li><p>
-<a href="https://mp.weixin.qq.com/s/J0atxc05c3xFd_bXxejQpQ" target="blank">顶会论文的经验分享与心路历程</a>
-, by Prof. Zheli Liu,
-	<a onclick="show('topConferences')"><font color="red"><b>see excerpt</b></font></a>
-<div id="topConferences" style="display:none; color:#4FA1EA; font-style:italic"> 
-"顶会论文，实际代表的是一种研究的态度，但是，毕竟数量是少的，难度的是大的，而很多考核、研究生毕业要求，让我们失去了做顶级研究的耐心和条件，那么，就让我们在适合自己的环境下做一个相对卓越的工作吧。"
-</div>
-</p></li>	
-</ol>
-
-<h3><b>Concrete Skills: Presentations </b></h3>
-<ol>
-<li><p>
-<a href="https://www.bilibili.com/video/BV1PM4y1P7N3/?spm_id_from=333.999.0.0&vd_source=7294e0c0bf0b164c9a3a3e9be0a3d070" target="blank">The Art of Presentations (Video)</a>
-, by Prof. Baochun Li,
-	<a onclick="show('ArtPresentations')"><font color="red"><b>see excerpt</b></font></a>
-<div id="ArtPresentations" style="display:none; color:#4FA1EA; font-style:italic"> 
-"Presenting is like filling water into a plastic bottle - don't pour too much too quickly!"<br/>
-"Slow down... the one-way communication channel from you to the audience is lossy."<br/>
-"For every single minute of presentation... you need at least 50 minutes to design the slides for that particular minute."<br/>
-"You are the boss, not your slides... the best speakers attract all the attention from the audience."
-</div>
-</p></li>	
-</ol>
-
-<h3><b>Other Articles</b></h3>
-<ol>
-<li><p>
-<a href="https://mp.weixin.qq.com/s/Zs17Z04g6niWAOmFGUm3AA" target="blank">我们发表论文是为了什么？</a>
-, by Prof. Jiaxing Huang,
-	<a onclick="show('WhyPublishPapers')"><font color="red"><b>see excerpt</b></font></a>
-<div id="WhyPublishPapers" style="display:none; color:#4FA1EA; font-style:italic"> 
-"方法学越简单、越普适，能吸引很多人跳进来跟着你做，这绝对是一个好事；如果你没有教会读者什么，也没有让人从你的工作中受益，即使发了Science、Nature这样的明星期刊，那是不是也多为自娱自乐？"
-</div>
-</p></li>	
-</ol>
-	
-<div id="footer">
-<div id="footer-text">Copyright (c) 2016 Haoran Yu. All rights reserved.</div>
-</div>
-
-</td>
-</tr>
-</tbody></table>
-
-
-<style type="text/css">embed[type*="application/x-shockwave-flash"],embed[src*=".swf"],object[type*="application/x-shockwave-flash"],object[codetype*="application/x-shockwave-flash"],object[src*=".swf"],object[codebase*="swflash.cab"],object[classid*="D27CDB6E-AE6D-11cf-96B8-444553540000"],object[classid*="d27cdb6e-ae6d-11cf-96b8-444553540000"],object[classid*="D27CDB6E-AE6D-11cf-96B8-444553540000"]{	 display: none !important;}</style> </body></html>
-
-<script language="javascript" type="text/javascript">
-function showHide(obj) {
-	var el = document.getElementById(obj);
-	if ( el.style.display != 'block' ) {
-		el.style.display = 'block';
-	}
-	else {
-		el.style.display = 'none';
-	}
-}
-</script>
-
-<script  type="text/javascript">
-function show(obj){
- if(document.getElementById(obj).style.display=="block"){
-  document.getElementById(obj).style.display="none";
- }else{
-  document.getElementById(obj).style.display="block";
- }
-}
-</script>
+      gtag('config', 'UA-141256821-1');
+    </script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./HaoranYu_home/jemdoc.css" type="text/css">
+  </template>
+</body>
+</html>

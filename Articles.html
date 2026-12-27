@@ -1,116 +1,707 @@
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-141256821-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos · Haoran Yu</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #102d4a;
+      --body: #293c4c;
+      --link: #165d93;
+      --line: #dbe4eb;
+      --red: #a1402f;
+      --serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
 
-  gtag('config', 'UA-141256821-1');
-</script>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--body);
+      font: 1.0625rem/1.64 var(--sans);
+      -webkit-text-size-adjust: 100%;
+    }
+    h1, h2, h3, p, ol, ul, figure, blockquote { margin: 0; }
+    p { text-wrap: pretty; }
+    h1, h2 { color: var(--ink); font-family: var(--serif); font-weight: 400; }
+    a { color: var(--link); text-decoration: none; text-underline-offset: .2em; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    .wrap { width: min(69rem, 88%); margin-inline: auto; }
+
+    .site-header { border-bottom: 1px solid var(--line); }
+    .masthead, .brand, nav { display: flex; align-items: center; }
+    .masthead { justify-content: space-between; min-height: 4.875rem; gap: 1.25rem; }
+    .brand {
+      white-space: nowrap;
+      gap: .7rem;
+      color: var(--ink);
+      font: 1.58rem/1 var(--serif);
+      letter-spacing: -.028em;
+    }
+    .brand:hover { text-decoration: none; }
+    .mark { width: 2.15rem; color: var(--link); }
+    nav {
+      gap: clamp(1.25rem, 2.1vw, 2.25rem);
+      align-self: stretch;
+      font-size: .96rem;
+    }
+    nav a {
+      position: relative;
+      display: flex;
+      gap: .28em;
+      align-items: baseline;
+      padding-block: 1.6rem;
+      color: var(--body);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav small { font-size: .8125rem; color: #586c7e; }
+    nav a:hover, nav [aria-current] { color: var(--link); text-decoration: none; }
+    nav [aria-current] { font-weight: 600; }
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      inset-inline: 0;
+      height: .16rem;
+      background: currentColor;
+      transform: scaleX(0);
+      transition: transform .15s;
+    }
+    nav [aria-current]::after, nav a:hover::after { transform: scaleX(1); }
+    .menu { display: none; }
+
+    footer { border-top: 1px solid var(--line); padding-block: 1.15rem 1.35rem; color: #5c6e7d; font-size: .84rem; }
 
 
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    @media screen and (min-width: 70rem) and (max-height: 52rem) {
+      .masthead { min-height: 4.25rem; }
+      nav a { padding-block: 1.32rem; }
+    }
+    @media (max-width: 70rem) {
+      .wrap { width: 91%; }
+      nav { gap: 1.25rem; }
+    }
+    @media (max-width: 67rem) {
+      nav { gap: 1.4rem; }
+      nav small { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    }
+    @media (max-width: 55rem) {
+      .masthead { min-height: 4.2rem; flex-wrap: wrap; gap: 0; }
+      .menu:not([hidden]) {
+        display: grid;
+        place-items: center;
+        border: none;
+        color: var(--ink);
+        background: none;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: .65rem;
+        margin-right: -.65rem;
+        cursor: pointer;
+      }
+      .menu svg { width: 100%; }
+      .menu[aria-expanded="false"] path + path, .menu[aria-expanded="true"] path:first-child { display: none; }
+      .menu:not([hidden])[aria-expanded="false"] + nav { display: none; }
+      .brand { min-height: 4.2rem; font-size: 1.44rem; }
+      .mark { width: 1.93rem; }
+      nav { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; padding-bottom: 1rem; }
+      nav a { padding-block: .65rem; border-top: 1px solid var(--line); }
+      nav a::after { display: none; }
+      nav small { position: static; width: auto; height: auto; clip-path: none; }
+    }
+    @media (max-width: 39rem) {
+      .wrap { width: 89%; }
+    }
+    @media (max-width: 32rem) {
 
+      nav { grid-template-columns: 1fr; }
+      footer { font-size: .8125rem; }
+    }
 
+    @media (prefers-reduced-motion: reduce) {
+      nav a::after { transition: none; }
+    }
+    @media print {
+      .wrap { width: 100%; }
+      .site-header, .strategy { display: none; }
+    }
 
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/">
-<link rel="stylesheet" href="./HaoranYu_home/jemdoc.css" type="text/css">
-<title>Haoran Yu's Homepage</title>
-<style type="text/css" style="display: none !important;">object:not([type]),object[classid$=":D27CDB6E-AE6D-11cf-96B8-444553540000"],object[classid$=":d27cdb6e-ae6d-11cf-96b8-444553540000"],object[codebase*="swflash.cab"],object[data*=".swf"],embed[type="application/x-shockwave-flash"],embed[src*=".swf"],object[type="application/x-shockwave-flash"],object[src*=".swf"],object[codetype="application/x-shockwave-flash"],iframe[type="application/x-shockwave-flash"],object[classid$=":166B1BCA-3F9C-11CF-8075-444553540000"],object[codebase*="sw.cab"],object[data*=".dcr"],embed[type="application/x-director"],embed[src*=".dcr"],object[type="application/x-director"],object[src*=".dcr"],object[classid$=":15B782AF-55D8-11D1-B477-006097098764"],object[codebase*="awswaxf.cab"],object[data*=".aam"],embed[type="application/x-authorware-map"],embed[src*=".aam"],object[type="application/x-authorware-map"],object[src*=".aam"],object[classid*="32C73088-76AE-40F7-AC40-81F62CB2C1DA"],object[type="application/ag-plugin"],object[type="application/x-silverlight"],object[type="application/x-silverlight-2"],object[source*=".xaml"],object[sourceelement*="xaml"],embed[type="application/ag-plugin"],embed[source*=".xaml"]{display: none !important;}</style></head>
+    [hidden] { display: none !important; }
+    button, input, select { font: inherit; color: inherit; }
+    button { background: transparent; border: 0; padding: 0; cursor: pointer; }
+    button:disabled { cursor: default; }
+    button, summary, a { -webkit-tap-highlight-color: transparent; }
+    input { min-width: 0; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { border-radius: .13rem; }
+    ::selection { background: #dcebf4; color: #0c2942; }
+    html:has(dialog[open]) { overflow: hidden; }
+    main { min-height: calc(100vh - 10rem); }
+    main.home { min-height: 0; }
+    .page { padding-block: 2.9rem 4.4rem; }
+    .page-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+    .page h1 {
+      font-size: clamp(2.1rem, 4vw, 2.85rem);
+      letter-spacing: -.035em;
+      line-height: 1.17;
+    }
+    .intro { margin-top: .8rem; font-size: 1.0625rem; max-width: 51rem; }
+    .page h2.line-title {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      font-size: 1.85rem;
+      line-height: 1.3;
+      letter-spacing: -.02em;
+      margin-top: 2.1rem;
+    }
+    .line-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .filter { display: flex; align-items: stretch; gap: 1.65rem; }
+    .filter button {
+      position: relative;
+      line-height: 1.45;
+      padding: .68rem 0;
+      font-size: .97rem;
+      color: #43596b;
+      border-bottom: 2px solid transparent;
+    }
+    .filter button:hover, .filter button[aria-pressed="true"] {
+      color: var(--link);
+      border-bottom-color: var(--link);
+    }
+    .filter button[aria-pressed="true"] { font-weight: 600; }
+    .filter button::before {
+      content: attr(data-label);
+      height: 0;
+      font-weight: 600;
+      display: block;
+      visibility: hidden;
+    }
+    .detail { font-size: 1rem; }
+    .detail summary {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      width: fit-content;
+      gap: .46rem;
+      padding: .1rem 0;
+      font-size: .925rem;
+      color: var(--link);
+      list-style: none;
+    }
+    .detail summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+    .detail summary::-webkit-details-marker { display: none; }
+    .detail summary::before {
+      content: "";
+      width: .72rem;
+      height: .72rem;
+      background:
+        linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat,
+        linear-gradient(currentColor,currentColor) center / 1.5px 100% no-repeat;
+    }
+    .detail[open] summary::before { background-size: 100% 1.5px, 0 0; }
+    .detail .extract {
+      padding: .95rem 1.2rem 1rem 1.25rem;
+      margin-top: .85rem;
+      background: #f4f7fa;
+      color: var(--body);
+      border-left: .15rem solid #88a9bd;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+    .document { width: 1em; height: 1.1em; flex: none; }
+    .document-link { display: inline-flex; align-items: center; gap: .35rem; }
+    @media (max-width: 55rem) {
+      .page { padding-block: 2.15rem 3rem; }
+      .intro { font-size: 1rem; margin-top: .65rem; }
+      .page h2.line-title { font-size: 1.65rem; margin-top: 1.8rem; }
+    }
+    @media (max-width: 39rem) {
+      .page { padding-block: 1.75rem 2.5rem; }
+      .page-title { gap: .95rem; }
+      .detail .extract { padding: .75rem .9rem; }
+      .detail summary { padding-block: .38rem; }
+    }
+    @media print {
+      .filter, .search, .menu, dialog { display: none !important; }
+      main { min-height: 0; }
+      .page { padding-block: 0; }
+      h1, h2, h3 { break-after: avoid; }
+    }
+
+    .viewer, .movie {
+      max-width: none;
+      max-height: none;
+      padding: 0;
+      border: 0;
+      margin: auto;
+      background: transparent;
+      color: white;
+    }
+    .viewer::backdrop, .movie::backdrop { background: rgba(8, 21, 34, .94); }
+    .close { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: 0; }
+    .close svg { width: 1.55rem; }
+    .viewer button:focus-visible, .movie :focus-visible { outline-color: white; outline-offset: 0; }
+
+    .screenings {
+      display: grid;
+      list-style: none;
+      padding: 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem 1.65rem;
+      margin-top: 2rem;
+    }
+    .film { display: block; color: var(--ink); }
+    .film:hover { text-decoration: none; color: var(--link); }
+    .mat {
+      display: block;
+      padding: .32rem;
+      border: 1px solid #cbd6df;
+      background: white;
+      box-shadow: 0 2px 5px #162e4410;
+    }
+    .film:hover .mat, .film:focus-visible .mat { border-color: #6086a1; }
+    .screen {
+      position: relative;
+      display: block;
+      aspect-ratio: 16/9;
+      background: var(--cover);
+      overflow: hidden;
+      container-type: inline-size;
+    }
+    .plate { display: block; width: 100%; height: 100%; color: #e2f2fc; }
+    .meeting { position: absolute; left: 7%; top: 12%; font: 1.6rem/1.1 var(--serif); font-size: 7.05cqw; color: white; letter-spacing: -.015em; }
+    .meeting.long { font-size: 6.18cqw; }
+    .meeting span { display: block; font-size: .86em; margin-top: .17em; color: #e2edf4; }
+    .separator { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    .play { position: absolute; bottom: 12%; left: 7%; width: 12.5%; min-width: 2rem; }
+    .play svg { width: 100%; display: block; }
+    .film:hover .play circle, .film:focus-visible .play circle { fill: #ffdfb5; }
+    .film-title {
+      display: block;
+      margin: .67rem .1rem 0;
+      font-size: 1.075rem;
+      line-height: 1.6;
+      letter-spacing: .01em;
+      font-weight: 500;
+      text-wrap: balance;
+    }
+    .movie { width: min(94vw, 65rem, calc((100vh - 10rem) * 16 / 9)); max-height: 97vh; }
+    .movie::backdrop { background: rgba(8,21,34,.94); }
+    .movie-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 .9rem; }
+    .movie h2 { font: 500 1.15rem/1.55 var(--sans); color: white; }
+    .movie .close { flex: none; margin: 0; }
+    .projection { background: #07121b; width: 100%; aspect-ratio: 16 / 9; }
+    .projection iframe { display: block; border: none; width: 100%; height: 100%; }
+    .movie p { margin: 1rem 0; text-align: right; }
+    .movie .direct { color: #fff; font-size: .97rem; text-decoration: underline; }
+    @media (max-width: 60rem) {
+      .screenings { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.2rem; }
+    }
+    @media (max-width: 39rem) {
+      .screenings { grid-template-columns: 1fr; margin-top: 1.45rem; }
+      .film-title { font-size: 1rem; margin-top: .42rem; }
+      .movie h2 { font-size: 1rem; }
+    }
+    @media (max-height: 33rem) {
+      .movie { width: min(90vw, max(19rem, calc((100vh - 6.5rem) * 16 / 9))); }
+      .movie-bar { margin-bottom: .4rem; }
+      .movie h2 { font-size: .96rem; }
+      .movie p { margin-block: .4rem; }
+    }
+  </style>
+</head>
 <body>
-<table summary="Table for page layout." id="tlayout">
-<tbody><tr valign="top">
-<td id="layout-menu">
-<div class="menu-category">Haoran Yu</div>
-<div class="menu-item"><a href="index.html" class="current">Home</a></div>
-<div class="menu-item"><a href="Publications.html">Publications</a></div>
-<div class="menu-item"><a href="Articles.html">Articles/Videos (Chinese)</a></div>
-<div class="menu-item"><a href="Teaching.html">Teaching (Chinese)</a></div>
-<div class="menu-item"><a href="Resources.html">Resources (Chinese)</a></div>
-<div class="menu-item"><a href="Group.html">Our Group</a></div>
-</td>
-<td id="layout-content">
-<p><br></p>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="brand" href="index.html">
+        <svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M18 5 8 17 2 29m6-12 6 12m4-24 10 12-6 12m6-12 6 12"/>
+          <g fill="white">
+            <circle cx="8" cy="17" r="3.2"/><circle cx="28" cy="17" r="3.2"/>
+          </g>
+          <g fill="currentColor" stroke="none">
+            <circle cx="18" cy="5" r="3.6"/>
+            <circle cx="2" cy="29" r="2"/><circle cx="14" cy="29" r="2"/>
+            <circle cx="22" cy="29" r="2"/><circle cx="34" cy="29" r="2"/>
+          </g>
+        </svg>
+        Haoran Yu
+      </a>
+      <button class="menu" type="button" aria-controls="navigation" aria-label="Menu" aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M2 5h20M2 12h20M2 19h20"/>
+          <path d="m4 4 16 16M4 20 20 4"/>
+        </svg>
+      </button>
+      <nav id="navigation">
+        <a href="index.html">Home</a>
+        <a href="Publications.html">Publications</a>
+        <a href="Articles.html" aria-current="page">Videos <small>(Chinese)</small></a>
+        <a href="Teaching.html">Teaching <small>(Chinese)</small></a>
+        <a href="Resources.html">Resources <small>(Chinese)</small></a>
+        <a href="Group.html">Our Group</a>
+      </nav>
+    </div>
+  </header>
 
-<h2><b>Articles</b></h2>
+  <main class="wrap page videos">
+    <div class="page-title">
+      <h1>Videos</h1>
+    </div>
+    <p class="intro">Here are some video recordings that introduce our work.</p>
+    <ul class="screenings">
+      <li>
+        <a class="film" href="https://www.bilibili.com/video/BV1g4PSzXEQf/?spm_id_from=333.337.search-card.all.click" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="AAAI 2026 | 基于风险敏感效用最大化的私有信息推断">
+          <span class="mat">
+            <span class="screen" style="--cover:#183a5f">
+              <svg class="plate" fill="none" viewBox="0 0 360 202.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M159 164 163.31 160.51 167.62 157.04 171.93 153.6 176.24 150.17 180.55 146.77 184.86 143.38 189.17 140.02 193.48 136.67 197.79 133.34 202.1 130.04 206.4 126.75 210.71 123.49 215.02 120.24 219.33 117.01 223.64 113.8 227.95 110.61 232.26 107.44 236.57 104.29 240.88 101.15 245.19 98.04 249.5 94.94 253.81 91.86 258.12 88.81 262.43 85.76 266.74 82.74 271.05 79.73 275.36 76.75 279.67 73.78 283.98 70.82 288.29 67.89 292.6 64.97 296.9 62.07 301.21 59.19 305.52 56.32 309.83 53.47 314.14 50.64 318.45 47.83 322.76 45.03 327.07 42.25 331.38 39.48 335.69 36.73 340 34" stroke="currentColor" opacity="0.61" stroke-width="1.04"/>
+                <path d="M159 164 163.31 160.18 167.62 156.39 171.93 152.65 176.24 148.95 180.55 145.29 184.86 141.66 189.17 138.08 193.48 134.53 197.79 131.02 202.1 127.55 206.4 124.12 210.71 120.72 215.02 117.36 219.33 114.03 223.64 110.74 227.95 107.48 232.26 104.26 236.57 101.08 240.88 97.92 245.19 94.8 249.5 91.72 253.81 88.67 258.12 85.64 262.43 82.66 266.74 79.7 271.05 76.78 275.36 73.88 279.67 71.02 283.98 68.19 288.29 65.38 292.6 62.61 296.9 59.87 301.21 57.16 305.52 54.47 309.83 51.82 314.14 49.19 318.45 46.59 322.76 44.02 327.07 41.47 331.38 38.95 335.69 36.46 340 34" stroke="currentColor" opacity="0.61" stroke-width="1.04"/>
+                <path d="M159 164 163.31 159.77 167.62 155.6 171.93 151.51 176.24 147.48 180.55 143.51 184.86 139.61 189.17 135.77 193.48 131.99 197.79 128.27 202.1 124.61 206.4 121.02 210.71 117.47 215.02 113.99 219.33 110.56 223.64 107.19 227.95 103.87 232.26 100.6 236.57 97.39 240.88 94.23 245.19 91.12 249.5 88.06 253.81 85.04 258.12 82.08 262.43 79.16 266.74 76.29 271.05 73.47 275.36 70.69 279.67 67.96 283.98 65.27 288.29 62.63 292.6 60.02 296.9 57.46 301.21 54.94 305.52 52.46 309.83 50.02 314.14 47.62 318.45 45.26 322.76 42.93 327.07 40.64 331.38 38.39 335.69 36.18 340 34" stroke="currentColor" opacity="0.61" stroke-width="1.04"/>
+                <path d="M159 164 163.31 159.26 167.62 154.62 171.93 150.09 176.24 145.66 180.55 141.33 184.86 137.1 189.17 132.96 193.48 128.91 197.79 124.96 202.1 121.09 206.4 117.31 210.71 113.61 215.02 110 219.33 106.46 223.64 103.01 227.95 99.63 232.26 96.33 236.57 93.1 240.88 89.95 245.19 86.86 249.5 83.85 253.81 80.9 258.12 78.02 262.43 75.2 266.74 72.44 271.05 69.75 275.36 67.12 279.67 64.54 283.98 62.03 288.29 59.57 292.6 57.16 296.9 54.81 301.21 52.51 305.52 50.26 309.83 48.06 314.14 45.92 318.45 43.82 322.76 41.76 327.07 39.76 331.38 37.79 335.69 35.88 340 34" stroke="currentColor" opacity="0.61" stroke-width="1.04"/>
+                <path d="M159 164 163.31 158.51 167.62 153.19 171.93 148.04 176.24 143.04 180.55 138.2 184.86 133.51 189.17 128.97 193.48 124.57 197.79 120.3 202.1 116.16 206.4 112.15 210.71 108.27 215.02 104.5 219.33 100.86 223.64 97.32 227.95 93.9 232.26 90.58 236.57 87.36 240.88 84.24 245.19 81.22 249.5 78.3 253.81 75.46 258.12 72.71 262.43 70.05 266.74 67.47 271.05 64.96 275.36 62.54 279.67 60.19 283.98 57.91 288.29 55.71 292.6 53.57 296.9 51.5 301.21 49.49 305.52 47.55 309.83 45.66 314.14 43.83 318.45 42.06 322.76 40.35 327.07 38.69 331.38 37.07 335.69 35.51 340 34" stroke="currentColor" opacity="0.61" stroke-width="1.04"/>
+                <path d="M159 164 163.31 157.65 167.62 151.55 171.93 145.69 176.24 140.07 180.55 134.68 184.86 129.5 189.17 124.53 193.48 119.76 197.79 115.18 202.1 110.79 206.4 106.57 210.71 102.52 215.02 98.63 219.33 94.9 223.64 91.32 227.95 87.88 232.26 84.58 236.57 81.41 240.88 78.37 245.19 75.46 249.5 72.65 253.81 69.97 258.12 67.38 262.43 64.91 266.74 62.53 271.05 60.25 275.36 58.06 279.67 55.95 283.98 53.93 288.29 52 292.6 50.14 296.9 48.35 301.21 46.64 305.52 44.99 309.83 43.41 314.14 41.9 318.45 40.44 322.76 39.05 327.07 37.71 331.38 36.42 335.69 35.19 340 34" stroke="currentColor" opacity="0.61" stroke-width="1.04"/>
+                <path d="M159 164 163.31 156.42 167.62 149.24 171.93 142.43 176.24 135.97 180.55 129.85 184.86 124.05 189.17 118.56 193.48 113.35 197.79 108.41 202.1 103.73 206.4 99.29 210.71 95.09 215.02 91.1 219.33 87.33 223.64 83.75 227.95 80.35 232.26 77.14 236.57 74.09 240.88 71.2 245.19 68.46 249.5 65.86 253.81 63.4 258.12 61.07 262.43 58.86 266.74 56.76 271.05 54.78 275.36 52.89 279.67 51.11 283.98 49.42 288.29 47.81 292.6 46.29 296.9 44.85 301.21 43.49 305.52 42.2 309.83 40.97 314.14 39.81 318.45 38.7 322.76 37.66 327.07 36.67 331.38 35.73 335.69 34.84 340 34" stroke="currentColor" opacity="0.61" stroke-width="1.04"/>
+                <path d="M159 164 163.31 154.82 167.62 146.26 171.93 138.26 176.24 130.8 180.55 123.84 184.86 117.34 189.17 111.27 193.48 105.61 197.79 100.33 202.1 95.4 206.4 90.8 210.71 86.5 215.02 82.5 219.33 78.75 223.64 75.26 227.95 72.01 232.26 68.97 236.57 66.13 240.88 63.48 245.19 61.01 249.5 58.7 253.81 56.55 258.12 54.54 262.43 52.66 266.74 50.91 271.05 49.28 275.36 47.75 279.67 46.33 283.98 45 288.29 43.77 292.6 42.61 296.9 41.53 301.21 40.52 305.52 39.58 309.83 38.7 314.14 37.89 318.45 37.12 322.76 36.41 327.07 35.74 331.38 35.12 335.69 34.54 340 34" stroke="#ffdaac" opacity="0.85" stroke-width="2.3"/>
+                <path d="M159 164 163.31 152.63 167.62 142.23 171.93 132.72 176.24 124.02 180.55 116.06 184.86 108.78 189.17 102.13 193.48 96.04 197.79 90.48 202.1 85.38 206.4 80.73 210.71 76.47 215.02 72.57 219.33 69.01 223.64 65.75 227.95 62.77 232.26 60.05 236.57 57.56 240.88 55.28 245.19 53.19 249.5 51.29 253.81 49.54 258.12 47.95 262.43 46.49 266.74 45.15 271.05 43.93 275.36 42.82 279.67 41.8 283.98 40.86 288.29 40.01 292.6 39.23 296.9 38.52 301.21 37.86 305.52 37.26 309.83 36.72 314.14 36.22 318.45 35.76 322.76 35.34 327.07 34.96 331.38 34.61 335.69 34.29 340 34" stroke="currentColor" opacity="0.61" stroke-width="1.04"/>
+                <path d="M159 164 163.31 149.44 167.62 136.51 171.93 125.01 176.24 114.79 180.55 105.7 184.86 97.63 189.17 90.45 193.48 84.07 197.79 78.4 202.1 73.36 206.4 68.88 210.71 64.9 215.02 61.36 219.33 58.22 223.64 55.42 227.95 52.94 232.26 50.73 236.57 48.77 240.88 47.02 245.19 45.47 249.5 44.09 253.81 42.87 258.12 41.78 262.43 40.81 266.74 39.95 271.05 39.19 275.36 38.51 279.67 37.9 283.98 37.36 288.29 36.89 292.6 36.46 296.9 36.09 301.21 35.75 305.52 35.45 309.83 35.19 314.14 34.95 318.45 34.74 322.76 34.56 327.07 34.39 331.38 34.25 335.69 34.12 340 34" stroke="currentColor" opacity="0.61" stroke-width="1.04"/>
+                <path d="M159 164 163.31 144.81 167.62 128.45 171.93 114.5 176.24 102.6 180.55 92.46 184.86 83.82 189.17 76.45 193.48 70.17 197.79 64.81 202.1 60.24 206.4 56.35 210.71 53.03 215.02 50.2 219.33 47.79 223.64 45.73 227.95 43.98 232.26 42.48 236.57 41.21 240.88 40.12 245.19 39.2 249.5 38.41 253.81 37.73 258.12 37.16 262.43 36.67 266.74 36.25 271.05 35.9 275.36 35.59 279.67 35.33 283.98 35.11 288.29 34.93 292.6 34.77 296.9 34.63 301.21 34.51 305.52 34.41 309.83 34.33 314.14 34.26 318.45 34.2 322.76 34.14 327.07 34.1 331.38 34.06 335.69 34.03 340 34" stroke="currentColor" opacity="0.61" stroke-width="1.04"/>
+                <path d="M159 164 163.31 138.92 167.62 118.68 171.93 102.34 176.24 89.16 180.55 78.52 184.86 69.93 189.17 62.99 193.48 57.4 197.79 52.88 202.1 49.24 206.4 46.3 210.71 43.92 215.02 42 219.33 40.46 223.64 39.21 227.95 38.2 232.26 37.39 236.57 36.73 240.88 36.2 245.19 35.77 249.5 35.43 253.81 35.15 258.12 34.92 262.43 34.74 266.74 34.6 271.05 34.48 275.36 34.38 279.67 34.31 283.98 34.24 288.29 34.19 292.6 34.15 296.9 34.12 301.21 34.09 305.52 34.07 309.83 34.06 314.14 34.04 318.45 34.03 322.76 34.02 327.07 34.01 331.38 34.01 335.69 34 340 34" stroke="currentColor" opacity="0.61" stroke-width="1.04"/>
+                <path d="M159 164 163.31 131.69 167.62 107.41 171.93 89.17 176.24 75.46 180.55 65.15 184.86 57.41 189.17 51.59 193.48 47.22 197.79 43.93 202.1 41.47 206.4 39.61 210.71 38.22 215.02 37.17 219.33 36.38 223.64 35.79 227.95 35.34 232.26 35.01 236.57 34.76 240.88 34.57 245.19 34.43 249.5 34.32 253.81 34.24 258.12 34.18 262.43 34.14 266.74 34.1 271.05 34.08 275.36 34.06 279.67 34.04 283.98 34.03 288.29 34.02 292.6 34.02 296.9 34.01 301.21 34.01 305.52 34.01 309.83 34.01 314.14 34 318.45 34 322.76 34 327.07 34 331.38 34 335.69 34 340 34" stroke="currentColor" opacity="0.61" stroke-width="1.04"/>
+                <path d="M159 21V164H350" stroke="currentColor" opacity="0.6" stroke-width="1.3"/>
+                <path d="M224 164V75H159" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.3" opacity=".65"/>
+                <circle cx="224" cy="75" r="4.4" fill="#f5cb95" stroke="none"/>
+              </svg>
+              <span class="meeting">AAAI <span>2026</span></span><span class="separator"> | </span>
+              <span class="play"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="white"/><path d="m19 14 15 10-15 10Z" fill="#143656"/></svg></span>
+            </span>
+          </span>
+          <span class="film-title" lang="zh-CN">基于风险敏感效用最大化的私有信息推断</span>
+        </a>
+      </li>
+      <li>
+        <a class="film" href="https://www.bilibili.com/video/BV1MVCuBmE3z/?spm_id_from=333.337.search-card.all.click" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="AAAI 2026 | 基于大语言模型的策略行为自动建模">
+          <span class="mat">
+            <span class="screen" style="--cover:#265b5d">
+              <svg class="plate" fill="none" viewBox="0 0 360 202.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M151 101L204 56" stroke="currentColor" opacity="0.9" stroke-width="1.6"/>
+                <path d="M151 101L204 146" stroke="currentColor" opacity="0.9" stroke-width="1.6"/>
+                <path d="M204 56L262 33" stroke="currentColor" opacity="0.9" stroke-width="1.6"/>
+                <path d="M204 56L262 78" stroke="currentColor" opacity="0.9" stroke-width="1.6"/>
+                <path d="M204 146L262 124" stroke="currentColor" opacity="0.9" stroke-width="1.6"/>
+                <path d="M204 146L262 169" stroke="currentColor" opacity="0.9" stroke-width="1.6"/>
+                <path d="M262 33L326 21" stroke="currentColor" opacity="0.72" stroke-width="1.2"/>
+                <circle cx="326" cy="21" r="3.1" fill="currentColor" stroke="none"/>
+                <path d="M262 33L326 45" stroke="currentColor" opacity="0.72" stroke-width="1.2"/>
+                <circle cx="326" cy="45" r="3.1" fill="currentColor" stroke="none"/>
+                <path d="M262 78L326 66" stroke="currentColor" opacity="0.72" stroke-width="1.2"/>
+                <circle cx="326" cy="66" r="3.1" fill="currentColor" stroke="none"/>
+                <path d="M262 78L326 90" stroke="currentColor" opacity="0.72" stroke-width="1.2"/>
+                <circle cx="326" cy="90" r="3.1" fill="currentColor" stroke="none"/>
+                <path d="M262 124L326 112" stroke="currentColor" opacity="0.72" stroke-width="1.2"/>
+                <circle cx="326" cy="112" r="3.1" fill="currentColor" stroke="none"/>
+                <path d="M262 124L326 136" stroke="currentColor" opacity="0.72" stroke-width="1.2"/>
+                <circle cx="326" cy="136" r="3.1" fill="currentColor" stroke="none"/>
+                <path d="M262 169L326 157" stroke="currentColor" opacity="0.72" stroke-width="1.2"/>
+                <circle cx="326" cy="157" r="3.1" fill="currentColor" stroke="none"/>
+                <path d="M262 169L326 181" stroke="currentColor" opacity="0.72" stroke-width="1.2"/>
+                <circle cx="326" cy="181" r="3.1" fill="currentColor" stroke="none"/>
+                <path d="M204 56V146M262 33V169" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.3" opacity=".65"/>
+                <path d="M151 101L204 56 262 78 326 66" stroke="#f7cf99" opacity="1" stroke-width="2.35"/>
+                <circle cx="151" cy="101" r="6" fill="#f5cb95" stroke="none"/>
+                <circle cx="204" cy="56" r="5" fill="#f5cb95" stroke="none"/>
+                <circle cx="204" cy="146" r="5" fill="currentColor" stroke="none"/>
+                <circle cx="262" cy="33" r="5" fill="currentColor" stroke="none"/>
+                <circle cx="262" cy="78" r="5" fill="#f5cb95" stroke="none"/>
+                <circle cx="262" cy="124" r="5" fill="currentColor" stroke="none"/>
+                <circle cx="262" cy="169" r="5" fill="currentColor" stroke="none"/>
+              </svg>
+              <span class="meeting">AAAI <span>2026</span></span><span class="separator"> | </span>
+              <span class="play"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="white"/><path d="m19 14 15 10-15 10Z" fill="#143656"/></svg></span>
+            </span>
+          </span>
+          <span class="film-title" lang="zh-CN">基于大语言模型的策略行为自动建模</span>
+        </a>
+      </li>
+      <li>
+        <a class="film" href="https://www.bilibili.com/video/BV1wzzVBrEdo/?spm_id_from=333.337.search-card.all.click" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="IJCAI 2025 | 基于内心法的个体私有信息推断（English）">
+          <span class="mat">
+            <span class="screen" style="--cover:#635548">
+              <svg class="plate" fill="none" viewBox="0 0 360 202.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M155 163 224 25 341 163 155 163" stroke="currentColor" opacity="0.92" stroke-width="1.75"/>
+                <path d="M155 163L234.68 113.75L190.64 91.73" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.3" opacity=".65"/>
+                <circle cx="190.64" cy="91.73" r="3" fill="currentColor" stroke="none"/>
+                <path d="M224 25L234.68 113.75L272.25 81.91" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.3" opacity=".65"/>
+                <circle cx="272.25" cy="81.91" r="3" fill="currentColor" stroke="none"/>
+                <path d="M341 163L234.68 113.75L234.68 163" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.3" opacity=".65"/>
+                <circle cx="234.68" cy="163" r="3" fill="currentColor" stroke="none"/>
+                <circle cx="234.68" cy="113.75" r="49.25" stroke="#f5ca96" stroke-width="2.3"/>
+                <circle cx="155" cy="163" r="4" fill="currentColor" stroke="none"/>
+                <circle cx="224" cy="25" r="4" fill="currentColor" stroke="none"/>
+                <circle cx="341" cy="163" r="4" fill="currentColor" stroke="none"/>
+                <circle cx="234.68" cy="113.75" r="4.8" fill="#f5cb95" stroke="none"/>
+              </svg>
+              <span class="meeting">IJCAI <span>2025</span></span><span class="separator"> | </span>
+              <span class="play"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="white"/><path d="m19 14 15 10-15 10Z" fill="#143656"/></svg></span>
+            </span>
+          </span>
+          <span class="film-title" lang="zh-CN">基于内心法的个体私有信息推断（English）</span>
+        </a>
+      </li>
+      <li>
+        <a class="film" href="https://www.bilibili.com/video/BV1f57iz8Ed1/?spm_id_from=333.1387.homepage.video_card.click&amp;vd_source=7294e0c0bf0b164c9a3a3e9be0a3d070" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="基于深度学习的市场交易行为学习">
+          <span class="mat">
+            <span class="screen" style="--cover:#315875">
+              <svg class="plate" fill="none" viewBox="0 0 360 202.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M97 51L166 29" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M97 51L166 65" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M97 51L166 101" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M97 51L166 137" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M97 51L166 173" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M97 101L166 29" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M97 101L166 65" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M97 101L166 101" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M97 101L166 137" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M97 101L166 173" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M97 151L166 29" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M97 151L166 65" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M97 151L166 101" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M97 151L166 137" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M97 151L166 173" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 29L244 29" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 29L244 65" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 29L244 101" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 29L244 137" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 29L244 173" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 65L244 29" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 65L244 65" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 65L244 101" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 65L244 137" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 65L244 173" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 101L244 29" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 101L244 65" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 101L244 101" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 101L244 137" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 101L244 173" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 137L244 29" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 137L244 65" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 137L244 101" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 137L244 137" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 137L244 173" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 173L244 29" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 173L244 65" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 173L244 101" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 173L244 137" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M166 173L244 173" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M244 29L317 71" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M244 29L317 131" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M244 65L317 71" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M244 65L317 131" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M244 101L317 71" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M244 101L317 131" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M244 137L317 71" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M244 137L317 131" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M244 173L317 71" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M244 173L317 131" stroke="currentColor" opacity="0.34" stroke-width="1"/>
+                <path d="M97 51 166 65 244 137 317 71" stroke="#efd09e" opacity="1" stroke-width="2"/>
+                <circle cx="97" cy="51" r="5" fill="#f5cb95" stroke="none"/>
+                <circle cx="97" cy="101" r="5" fill="currentColor" stroke="none"/>
+                <circle cx="97" cy="151" r="5" fill="currentColor" stroke="none"/>
+                <circle cx="166" cy="29" r="5" fill="currentColor" stroke="none"/>
+                <circle cx="166" cy="65" r="5" fill="#f5cb95" stroke="none"/>
+                <circle cx="166" cy="101" r="5" fill="currentColor" stroke="none"/>
+                <circle cx="166" cy="137" r="5" fill="#f5cb95" stroke="none"/>
+                <circle cx="166" cy="173" r="5" fill="currentColor" stroke="none"/>
+                <circle cx="244" cy="29" r="5" fill="currentColor" stroke="none"/>
+                <circle cx="244" cy="65" r="5" fill="#f5cb95" stroke="none"/>
+                <circle cx="244" cy="101" r="5" fill="currentColor" stroke="none"/>
+                <circle cx="244" cy="137" r="5" fill="#f5cb95" stroke="none"/>
+                <circle cx="244" cy="173" r="5" fill="currentColor" stroke="none"/>
+                <circle cx="317" cy="71" r="5" fill="#f5cb95" stroke="none"/>
+                <circle cx="317" cy="131" r="5" fill="currentColor" stroke="none"/>
+              </svg>
+          
+              <span class="play"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="white"/><path d="m19 14 15 10-15 10Z" fill="#143656"/></svg></span>
+            </span>
+          </span>
+          <span class="film-title" lang="zh-CN">基于深度学习的市场交易行为学习</span>
+        </a>
+      </li>
+      <li>
+        <a class="film" href="https://www.bilibili.com/video/BV1K7zKYPELT/?spm_id_from=333.337.search-card.all.click" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="INFOCOM 2024 | 双边议价中有限理性行为的个性化预测（English）">
+          <span class="mat">
+            <span class="screen" style="--cover:#263f66">
+              <svg class="plate" fill="none" viewBox="0 0 360 202.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M148 37H342M148 165H342" stroke="currentColor" opacity="0.43" stroke-width="1.4"/>
+                <path d="M148 101H342" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.3" opacity=".65"/>
+                <path d="M151 161 167.8 50.78 184.6 143.03 201.4 65.82 218.2 130.45 235 76.35 251.8 121.63 268.6 83.73 285.4 115.45 302.2 88.9 319 111.13 335.8 92.53" stroke="currentColor" opacity="0.83" stroke-width="1.6"/>
+                <path d="M151 161 184.6 143.03 218.2 130.45 251.8 121.63 285.4 115.45 319 111.13" stroke="currentColor" opacity="0.64" stroke-width="1.4"/>
+                <path d="M167.8 50.78 201.4 65.82 235 76.35 268.6 83.73 302.2 88.9 335.8 92.53" stroke="currentColor" opacity="0.64" stroke-width="1.4"/>
+                <circle cx="151" cy="161" r="4.4" fill="#f5cb95" stroke="none"/>
+                <circle cx="167.8" cy="50.78" r="4.4" fill="currentColor" stroke="none"/>
+                <circle cx="184.6" cy="143.03" r="4.4" fill="#f5cb95" stroke="none"/>
+                <circle cx="201.4" cy="65.82" r="4.4" fill="currentColor" stroke="none"/>
+                <circle cx="218.2" cy="130.45" r="4.4" fill="#f5cb95" stroke="none"/>
+                <circle cx="235" cy="76.35" r="4.4" fill="currentColor" stroke="none"/>
+                <circle cx="251.8" cy="121.63" r="4.4" fill="#f5cb95" stroke="none"/>
+                <circle cx="268.6" cy="83.73" r="4.4" fill="currentColor" stroke="none"/>
+                <circle cx="285.4" cy="115.45" r="4.4" fill="#f5cb95" stroke="none"/>
+                <circle cx="302.2" cy="88.9" r="4.4" fill="currentColor" stroke="none"/>
+                <circle cx="319" cy="111.13" r="4.4" fill="#f5cb95" stroke="none"/>
+                <circle cx="335.8" cy="92.53" r="4.4" fill="currentColor" stroke="none"/>
+              </svg>
+              <span class="meeting long">INFOCOM <span>2024</span></span><span class="separator"> | </span>
+              <span class="play"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="white"/><path d="m19 14 15 10-15 10Z" fill="#143656"/></svg></span>
+            </span>
+          </span>
+          <span class="film-title" lang="zh-CN">双边议价中有限理性行为的个性化预测（English）</span>
+        </a>
+      </li>
+      <li>
+        <a class="film" href="https://www.bilibili.com/video/BV1Km421n7jc/?spm_id_from=333.337.search-card.all.click" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="AAAI 2024 | 融合博弈论与机器学习的便士拍卖时长预测">
+          <span class="mat">
+            <span class="screen" style="--cover:#5a4c4a">
+              <svg class="plate" fill="none" viewBox="0 0 360 202.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M152 27V165H344" stroke="currentColor" opacity="0.52" stroke-width="1.4"/>
+                <path d="M286 49V165" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.3" opacity=".65"/>
+                <path d="M217 108V165" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.3" opacity=".65"/>
+                <path d="M312 36V165" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.3" opacity=".65"/>
+                <path d="M174 151V165" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.3" opacity=".65"/>
+                <path d="M267 70V165" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.3" opacity=".65"/>
+                <path d="M234 93V165" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.3" opacity=".65"/>
+                <path d="M152 158H174V151H193V131H217V108H234V93H267V70H286V49H312V36H337" stroke="currentColor" opacity="0.98" stroke-width="2.2"/>
+                <circle cx="152" cy="158" r="3.65" fill="#f5cb95" stroke="none"/>
+                <circle cx="174" cy="151" r="3.65" fill="#f5cb95" stroke="none"/>
+                <circle cx="193" cy="131" r="3.65" fill="#f5cb95" stroke="none"/>
+                <circle cx="217" cy="108" r="3.65" fill="#f5cb95" stroke="none"/>
+                <circle cx="234" cy="93" r="3.65" fill="#f5cb95" stroke="none"/>
+                <circle cx="267" cy="70" r="3.65" fill="#f5cb95" stroke="none"/>
+                <circle cx="286" cy="49" r="3.65" fill="#f5cb95" stroke="none"/>
+                <circle cx="312" cy="36" r="3.65" fill="#f5cb95" stroke="none"/>
+                <path d="M152 160C205 145 231 45 339 28" stroke="#f8d3a4" opacity="0.78" stroke-width="1.1"/>
+              </svg>
+              <span class="meeting">AAAI <span>2024</span></span><span class="separator"> | </span>
+              <span class="play"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="white"/><path d="m19 14 15 10-15 10Z" fill="#143656"/></svg></span>
+            </span>
+          </span>
+          <span class="film-title" lang="zh-CN">融合博弈论与机器学习的便士拍卖时长预测</span>
+        </a>
+      </li>
+      <li>
+        <a class="film" href="https://www.bilibili.com/video/BV1Fz421d74y/?spm_id_from=333.337.search-card.all.click&amp;vd_source=7294e0c0bf0b164c9a3a3e9be0a3d070" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="IJCAI 2023 | 双边议价中基于行为数据的私有估价推断">
+          <span class="mat">
+            <span class="screen" style="--cover:#2f5966">
+              <svg class="plate" fill="none" viewBox="0 0 360 202.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M154 33V166H342" stroke="currentColor" opacity="0.62" stroke-width="1.4"/>
+                <path d="M154 42Q306 42 332 166" stroke="currentColor" opacity="1" stroke-width="2.1"/>
+                <path d="M159 86 162 116 165 129.64 168 137.43 171 142.47 174 146 177 148.61 180 150.62 183 152.21 186 153.5 189 154.57 192 155.47 195 156.24 198 156.91 201 157.49 204 158 207 158.45 210 158.86 213 159.22 216 159.55 219 159.85 222 160.12 225 160.37 228 160.59 231 160.81 234 161 237 161.18 240 161.35 243 161.51 246 161.65 249 161.79 252 161.92 255 162.04 258 162.15 261 162.26 264 162.36 267 162.46 270 162.55 273 162.64 276 162.72 279 162.8 282 162.88 285 162.95 288 163.01 291 163.08 294 163.14 297 163.2 300 163.26 303 163.32 306 163.37 309 163.42 312 163.47 315 163.52 318 163.56 321 163.6 324 163.65 327 163.69 330 163.73 333 163.77 336 163.8 339 163.84" stroke="currentColor" opacity="0.64" stroke-width="1.1"/>
+                <path d="M162 29.88 165 67 168 88.21 171 101.94 174 111.55 177 118.65 180 124.12 183 128.45 186 131.97 189 134.89 192 137.34 195 139.44 198 141.25 201 142.83 204 144.22 207 145.45 210 146.55 213 147.54 216 148.44 219 149.25 222 149.99 225 150.66 228 151.28 231 151.86 234 152.39 237 152.88 240 153.34 243 153.76 246 154.16 249 154.54 252 154.89 255 155.22 258 155.53 261 155.82 264 156.1 267 156.36 270 156.61 273 156.85 276 157.07 279 157.29 282 157.49 285 157.69 288 157.87 291 158.05 294 158.22 297 158.38 300 158.54 303 158.69 306 158.84 309 158.97 312 159.11 315 159.24 318 159.36 321 159.48 324 159.59 327 159.71 330 159.81 333 159.92 336 160.02 339 160.11" stroke="currentColor" opacity="0.64" stroke-width="1.1"/>
+                <path d="M171 46.88 174 64.75 177 77.96 180 88.12 183 96.17 186 102.72 189 108.14 192 112.71 195 116.61 198 119.98 201 122.91 204 125.5 207 127.79 210 129.84 213 131.68 216 133.34 219 134.85 222 136.22 225 137.48 228 138.64 231 139.7 234 140.69 237 141.6 240 142.45 243 143.25 246 143.99 249 144.68 252 145.34 255 145.95 258 146.53 261 147.07 264 147.59 267 148.08 270 148.54 273 148.98 276 149.4 279 149.8 282 150.18 285 150.54 288 150.89 291 151.22 294 151.54 297 151.84 300 152.13 303 152.41 306 152.68 309 152.94 312 153.18 315 153.42 318 153.65 321 153.87 324 154.09 327 154.29 330 154.49 333 154.69 336 154.87 339 155.05" stroke="currentColor" opacity="0.64" stroke-width="1.1"/>
+                <path d="M177 34.48 180 49.65 183 61.69 186 71.47 189 79.57 192 86.39 195 92.22 198 97.25 201 101.64 204 105.5 207 108.92 210 111.98 213 114.73 216 117.21 219 119.46 222 121.51 225 123.39 228 125.12 231 126.71 234 128.19 237 129.55 240 130.83 243 132.01 246 133.12 249 134.16 252 135.13 255 136.05 258 136.91 261 137.73 264 138.5 267 139.23 270 139.92 273 140.58 276 141.2 279 141.8 282 142.37 285 142.91 288 143.43 291 143.92 294 144.39 297 144.85 300 145.28 303 145.7 306 146.1 309 146.48 312 146.85 315 147.21 318 147.55 321 147.89 324 148.21 327 148.51 330 148.81 333 149.1 336 149.38 339 149.65" stroke="currentColor" opacity="0.64" stroke-width="1.1"/>
+                <path d="M186 33.97 189 45.29 192 54.82 195 62.95 198 69.98 201 76.11 204 81.5 207 86.28 210 90.55 213 94.39 216 97.85 219 101 222 103.87 225 106.49 228 108.91 231 111.13 234 113.19 237 115.1 240 116.87 243 118.53 246 120.08 249 121.53 252 122.89 255 124.17 258 125.38 261 126.51 264 127.59 267 128.61 270 129.58 273 130.5 276 131.37 279 132.2 282 132.99 285 133.75 288 134.47 291 135.16 294 135.82 297 136.45 300 137.06 303 137.64 306 138.2 309 138.74 312 139.26 315 139.76 318 140.24 321 140.7 324 141.15 327 141.58 330 141.99 333 142.4 336 142.79 339 143.16" stroke="currentColor" opacity="0.64" stroke-width="1.1"/>
+                <path d="M195 25.12 198 34.73 201 43.11 204 50.48 207 57.02 210 62.86 213 68.1 216 72.84 219 77.14 222 81.06 225 84.65 228 87.95 231 90.99 234 93.8 237 96.41 240 98.84 243 101.1 246 103.22 249 105.2 252 107.06 255 108.81 258 110.46 261 112.02 264 113.49 267 114.88 270 116.21 273 117.46 276 118.66 279 119.79 282 120.88 285 121.91 288 122.9 291 123.84 294 124.74 297 125.61 300 126.44 303 127.23 306 128 309 128.74 312 129.44 315 130.12 318 130.78 321 131.41 324 132.02 327 132.61 330 133.18 333 133.73 336 134.26 339 134.78" stroke="currentColor" opacity="0.64" stroke-width="1.1"/>
+                <path d="M213 25.64 216 32.44 219 38.6 222 44.22 225 49.37 228 54.09 231 58.45 234 62.49 237 66.23 240 69.71 243 72.96 246 75.99 249 78.83 252 81.5 255 84.01 258 86.38 261 88.61 264 90.72 267 92.72 270 94.61 273 96.41 276 98.12 279 99.75 282 101.3 285 102.79 288 104.2 291 105.55 294 106.85 297 108.09 300 109.28 303 110.42 306 111.52 309 112.57 312 113.59 315 114.57 318 115.51 321 116.41 324 117.29 327 118.13 330 118.95 333 119.74 336 120.5 339 121.24" stroke="currentColor" opacity="0.64" stroke-width="1.1"/>
+                <path d="M234 25.75 237 30.82 240 35.54 243 39.93 246 44.05 249 47.9 252 51.51 255 54.91 258 58.12 261 61.14 264 64 267 66.71 270 69.28 273 71.72 276 74.03 279 76.24 282 78.35 285 80.35 288 82.27 291 84.1 294 85.86 297 87.54 300 89.15 303 90.7 306 92.19 309 93.61 312 94.99 315 96.31 318 97.59 321 98.82 324 100 327 101.15 330 102.25 333 103.32 336 104.35 339 105.35" stroke="currentColor" opacity="0.64" stroke-width="1.1"/>
+                <path d="M277.4 166V75.08H154" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.3" opacity=".65"/>
+                <circle cx="277.4" cy="75.08" r="4.5" fill="#f5cb95" stroke="none"/>
+              </svg>
+              <span class="meeting">IJCAI <span>2023</span></span><span class="separator"> | </span>
+              <span class="play"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="white"/><path d="m19 14 15 10-15 10Z" fill="#143656"/></svg></span>
+            </span>
+          </span>
+          <span class="film-title" lang="zh-CN">双边议价中基于行为数据的私有估价推断</span>
+        </a>
+      </li>
+    </ul>
+    <dialog class="movie" aria-labelledby="movie-title">
+      <div class="movie-bar">
+        <h2 id="movie-title" lang="zh-CN"></h2>
+        <button type="button" class="close" aria-label="Close" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      </div>
+      <div class="projection"></div>
+      <p><a class="direct" target="_blank" rel="noopener" lang="zh-CN">在哔哩哔哩打开</a></p>
+    </dialog>
+  </main>
 
-I plan to write some articles about our research and share them here.
+  <footer class="wrap">Copyright (c) 2016 Haoran Yu. All rights reserved.</footer>
 
-<ol>
-<li><p>
-<a href="./HaoranYu_home/IJCAI23BargainingStory.pdf" target="blank">IJCAI23论⽂发表小记</a>
-</p></li>
-</ol>
+  <script>
+    (() => {
+      const menu = document.querySelector('.menu');
+      const navigation = document.getElementById('navigation');
+      const setMenu = open => menu.setAttribute('aria-expanded', String(open));
 
-<h2><b>Videos</b></h2>
+      menu.hidden = false;
+      menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+      navigation.addEventListener('click', () => setMenu(false));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+    })();
 
-Here are some video recordings that introduce our work.
-	
-<ol>
-	
-<li><p>
-<a href="https://www.bilibili.com/video/BV1Fz421d74y/?spm_id_from=333.337.search-card.all.click&vd_source=7294e0c0bf0b164c9a3a3e9be0a3d070" target="blank">IJCAI 2023 | 双边议价中基于行为数据的私有估价推断</a>
-</p></li>
+    (() => {
+      const page = document.querySelector('.videos');
+      const dialog = page.querySelector('.movie');
+      if (!dialog.showModal) return;
+      const projection = dialog.querySelector('.projection');
+      const title = dialog.querySelector('#movie-title');
+      const direct = dialog.querySelector('.direct');
+      page.querySelectorAll('.film').forEach(link => {
+        link.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          const id = new URL(link.href).pathname.match(/^\/video\/(BV[a-zA-Z0-9]+)\/?$/);
+          if (!id) return;
+          event.preventDefault();
+          title.textContent = link.getAttribute('aria-label');
+          direct.href = link.href;
+          const frame = document.createElement('iframe');
+          frame.title = title.textContent;
+          frame.allow = 'autoplay; fullscreen; picture-in-picture';
+          frame.allowFullscreen = true;
+          frame.referrerPolicy = 'strict-origin-when-cross-origin';
+          frame.src = 'https://player.bilibili.com/player.html?bvid=' + id[1] +
+            '&p=1&autoplay=1&muted=0&danmaku=0&poster=1';
+          dialog.showModal();
+          projection.replaceChildren(frame);
+        });
+      });
+      dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('close', () => {
+        projection.replaceChildren();
+        direct.removeAttribute('href');
+      });
+    })();
+  </script>
 
-<li><p>
-<a href="https://www.bilibili.com/video/BV1Km421n7jc/?spm_id_from=333.337.search-card.all.click" target="blank">AAAI 2024 | 融合博弈论与机器学习的便士拍卖时长预测</a>
-</p></li>
+  <template id="original-resources">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-141256821-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
 
-<li><p>
-<a href="https://www.bilibili.com/video/BV1K7zKYPELT/?spm_id_from=333.337.search-card.all.click" target="blank">INFOCOM 2024 | 双边议价中有限理性行为的个性化预测（English）</a>
-</p></li>
-
-<li><p>
-<a href="https://www.bilibili.com/video/BV1f57iz8Ed1/?spm_id_from=333.1387.homepage.video_card.click&vd_source=7294e0c0bf0b164c9a3a3e9be0a3d070" target="blank">基于深度学习的市场交易行为学习</a>
-</p></li>
-
-<li><p>
-<a href="https://www.bilibili.com/video/BV1wzzVBrEdo/?spm_id_from=333.337.search-card.all.click" target="blank">IJCAI 2025 | 基于内心法的个体私有信息推断（English）</a>
-</p></li>
-	
-<li><p>
-<a href="https://www.bilibili.com/video/BV1MVCuBmE3z/?spm_id_from=333.337.search-card.all.click" target="blank">AAAI 2026 | 基于大语言模型的策略行为自动建模</a>
-</p></li>
-
-<li><p>
-<a href="https://www.bilibili.com/video/BV1g4PSzXEQf/?spm_id_from=333.337.search-card.all.click" target="blank">AAAI 2026 | 基于风险敏感效用最大化的私有信息推断</a>
-</p></li>
-	
-</ol>
-
-	
-<div id="footer">
-<div id="footer-text">Copyright (c) 2016 Haoran Yu. All rights reserved.</div>
-</div>
-
-</td>
-</tr>
-</tbody></table>
-
-
-<style type="text/css">embed[type*="application/x-shockwave-flash"],embed[src*=".swf"],object[type*="application/x-shockwave-flash"],object[codetype*="application/x-shockwave-flash"],object[src*=".swf"],object[codebase*="swflash.cab"],object[classid*="D27CDB6E-AE6D-11cf-96B8-444553540000"],object[classid*="d27cdb6e-ae6d-11cf-96b8-444553540000"],object[classid*="D27CDB6E-AE6D-11cf-96B8-444553540000"]{	 display: none !important;}</style> </body></html>
-
-<script language="javascript" type="text/javascript">
-function showHide(obj) {
-	var el = document.getElementById(obj);
-	if ( el.style.display != 'block' ) {
-		el.style.display = 'block';
-	}
-	else {
-		el.style.display = 'none';
-	}
-}
-</script>
-
-<script  type="text/javascript">
-function show(obj){
- if(document.getElementById(obj).style.display=="block"){
-  document.getElementById(obj).style.display="none";
- }else{
-  document.getElementById(obj).style.display="block";
- }
-}
-</script>
+      gtag('config', 'UA-141256821-1');
+    </script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./HaoranYu_home/jemdoc.css" type="text/css">
+  </template>
+</body>
+</html>
